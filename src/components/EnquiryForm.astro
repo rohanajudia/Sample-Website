@@ -1,0 +1,131 @@
+---
+/**
+ * Shared shell for both forms: checks the fields, then hands the enquiry over.
+ * With PUBLIC_FORM_ENDPOINT set it posts there. Without it, the visitor sees
+ * what they wrote and sends it by WhatsApp or email.
+ */
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+interface Props {
+  heading: string;
+  submit: string;
+}
+const { heading, submit } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+
+<div class="enquiry" data-enquiry data-heading={heading} data-endpoint={endpoint} data-whatsapp={site.phone.whatsapp} data-email={site.email}>
+  <form novalidate>
+    <slot />
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="alert" role="alert" data-alert></p>
+    <div class="end">
+      <button type="submit" class="btn">{submit}</button>
+      <p>We use these details only to answer your enquiry. <a href={url('/privacy/')}>Privacy</a></p>
+    </div>
+    <noscript><p>This form needs JavaScript. You can also call {site.phone.display} or write to {site.email}.</p></noscript>
+  </form>
+
+  <section class="review" data-review tabindex="-1" hidden>
+    <h2 data-review-title>Your enquiry is ready to send</h2>
+    <p data-review-text>Nothing has been sent yet. Check the details, then choose how to send them.</p>
+    <dl data-summary></dl>
+    <div class="actions" data-channels>
+      <a class="btn" data-send="whatsapp" target="_blank" rel="noopener"><Icon name="whatsapp" />Send on WhatsApp</a>
+      <a class="btn btn-ink" data-send="email"><Icon name="mail" />Send by email</a>
+      <button type="button" class="btn btn-line" data-copy>Copy text</button>
+    </div>
+    <button type="button" class="edit" data-edit>Change something</button>
+  </section>
+</div>
+
+<script>
+  import '../scripts/enquiry';
+</script>
+
+<style>
+  .enquiry {
+    padding: clamp(1.25rem, 3.5vw, 3.25rem);
+    background: var(--white);
+    color: var(--ink);
+  }
+  form {
+    display: grid;
+    gap: 2.75rem;
+  }
+  form :global(fieldset) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem;
+  }
+  form :global(legend) {
+    margin-bottom: 1.1rem;
+    padding: 0;
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-stretch: 110%;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+  .alert {
+    padding: 0.9rem 1.1rem 0.75rem;
+    border: 2px solid var(--red);
+    border-radius: 8px;
+    font-weight: 560;
+  }
+  .alert:empty {
+    display: none;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .end p {
+    flex: 1 1 16rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .review:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  .review h2 {
+    font-size: var(--step-2);
+  }
+  .review > p {
+    margin-top: 0.75rem;
+  }
+  dl {
+    margin-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  dl :global(div) {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.4fr) 1fr;
+    gap: 1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dl :global(dt) {
+    color: var(--ink-soft);
+  }
+  dl :global(dd) {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .edit {
+    margin-top: 1rem;
+    padding: 0.6rem 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

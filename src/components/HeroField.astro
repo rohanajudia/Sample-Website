@@ -1,0 +1,290 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../data/photos';
+import { products, packImage, formatAnalysis } from '../data/products';
+import { bands, nutrientName, describe, isTagged } from '../lib/rows';
+import { url } from '../lib/url';
+
+const order = ['npk-19-19-19', 'npk-00-52-34', 'npk-00-00-50', 'lizon'];
+const options = order.map((slug) => products.find((p) => p.slug === slug)!);
+const first = options[0]!;
+const field = photo('crop-rows-aerial');
+---
+
+<section class="hero">
+  <div class="wrap copy">
+    <h1 class="display">Nourishment in every&nbsp;grain</h1>
+    <div class="side">
+      <p class="lead">
+        Crop nutrition for fruits, vegetables, field crops and nurseries. From Jamnagar, Gujarat, by a family that has worked with
+        farmers since 1976.
+      </p>
+      <div class="actions">
+        <a class="btn" href={url('/products/')}>See all products</a>
+        <a class="btn btn-line" href={url('/distributor/')}>Become a distributor</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap picker">
+    <fieldset>
+      <legend>Pick a pack. The field shows what is in it: 100 rows, one for each percent of its weight.</legend>
+      <div class="opts">
+        {options.map((product, index) => (
+          <label>
+            <input
+              type="radio"
+              name="analysis"
+              value={product.slug}
+              checked={index === 0}
+              data-n={product.analysis!.n}
+              data-p={product.analysis!.p}
+              data-k={product.analysis!.k}
+              data-say={`${product.name}: ${describe(product.analysis!)}`}
+            />
+            <span>{formatAnalysis(product.analysis!)}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="field" data-field>
+    <Image class="ground" src={field.src} alt="" format="avif" widths={[640, 960, 1440, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={45} />
+    <canvas aria-hidden="true"></canvas>
+    <div class="tags" aria-hidden="true">
+      {bands(first.analysis!).map((band) => (
+        <p data-tag={band.key} style={`--x:${band.start};--h:${band.height}`} hidden={!isTagged(band)}>
+          <b>{band.count}</b><span>{nutrientName[band.key]}</span>
+        </p>
+      ))}
+    </div>
+    <div class="packs">
+      {options.map((product, index) => (
+        <a href={url(`/products/${product.slug}/`)} data-pack={product.slug} hidden={index !== 0}>
+          <Image src={packImage(product)!} alt={`${product.name}, view product`} height={620} widths={[260, 420, Math.round((620 * packImage(product)!.width) / packImage(product)!.height)]} sizes="(max-width: 760px) 200px, 420px" format="avif" quality={62} loading={index === 0 ? 'eager' : 'lazy'} />
+        </a>
+      ))}
+    </div>
+    <p class="sr" role="status" data-status></p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-field';
+</script>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 5rem);
+    background: var(--sky);
+  }
+  .copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    width: 100%;
+    padding-top: clamp(2rem, 5vh, 4.5rem);
+  }
+  .copy h1 {
+    font-size: min(var(--step-4), 7.9vw);
+  }
+  .side {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .side .lead {
+    max-width: 30em;
+  }
+  .picker {
+    width: 100%;
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+  }
+  legend {
+    float: left;
+    max-width: 30em;
+    padding: 0;
+    line-height: 1.35;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .opts label {
+    position: relative;
+  }
+  .opts input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .opts span {
+    display: block;
+    min-width: 6.4rem;
+    padding: 0.6rem 0.8rem 0.45rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 1.1875rem;
+    font-weight: 740;
+    font-stretch: 108%;
+    line-height: 1.3;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.2s, color 0.2s;
+  }
+  .opts input:hover + span {
+    background: var(--white);
+  }
+  .opts input:checked + span {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .opts input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .field {
+    --room: 5.5rem;
+    position: relative;
+    flex: 1;
+    min-height: clamp(20rem, 46vh, 34rem);
+    overflow: clip;
+    overflow-clip-margin: 3rem;
+  }
+  .ground {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 62%;
+    object-fit: cover;
+  }
+  .field:global(.is-live) .ground {
+    visibility: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .tags p {
+    position: absolute;
+    left: calc(var(--x) * 1% + 0.35rem);
+    bottom: calc((100% - var(--room)) * var(--h) + 0.5rem);
+    display: grid;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: left 0.9s var(--ease), bottom 0.9s var(--ease);
+  }
+  .tags b {
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    font-weight: 760;
+    font-stretch: 112%;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tags span {
+    font-weight: 560;
+  }
+  .packs a {
+    position: absolute;
+    right: max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+    bottom: 1.25rem;
+    height: calc(100% - 2rem);
+    animation: arrive 0.7s var(--ease);
+  }
+  .packs :global(img) {
+    width: auto;
+    height: 100%;
+    filter: drop-shadow(0 18px 18px #0a122e66);
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(12%);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .copy {
+      grid-template-columns: 1fr;
+    }
+    .copy h1 {
+      font-size: var(--step-4);
+    }
+    .packs a {
+      height: min(100% - 2rem, 35vw);
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      min-height: 0;
+      padding-bottom: 2rem;
+    }
+    .copy {
+      display: contents;
+    }
+    .copy h1 {
+      padding: 1.75rem var(--gutter) 0;
+    }
+    .picker {
+      margin-top: 1.25rem;
+    }
+    .side {
+      order: 3;
+      padding: 1.75rem var(--gutter) 0;
+    }
+    .field {
+      --room: 3.75rem;
+      flex: none;
+      height: 21rem;
+      min-height: 0;
+      margin-top: 0.75rem;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 100%;
+    }
+    .opts span {
+      min-width: 0;
+      padding-inline: 0;
+      font-size: 1rem;
+      font-stretch: 92%;
+    }
+    .tags p {
+      left: calc(var(--x) * 1% + 0.2rem);
+    }
+    .tags span {
+      font-size: 0.875rem;
+      font-stretch: 80%;
+    }
+    .tags [data-tag='rest'] {
+      display: none;
+    }
+    .packs a {
+      right: 0.75rem;
+      height: 62%;
+    }
+    .side .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

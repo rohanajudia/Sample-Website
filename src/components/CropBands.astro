@@ -1,0 +1,116 @@
+---
+/** Four fields side by side. The one you point at, or tab to, opens up. */
+import { Image } from 'astro:assets';
+import { crops } from '../data/crops';
+import { byCrop } from '../data/products';
+import { photo } from '../data/photos';
+import { url } from '../lib/url';
+---
+
+<div class="bands">
+  {crops.map((crop) => {
+    const image = photo(crop.fieldPhoto);
+    return (
+      <a href={url(`/products/?crop=${crop.slug}`)}>
+        <Image src={image.src} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" format="avif" quality={50} />
+        <div>
+          <h3>{crop.name}</h3>
+          <p>{crop.line}</p>
+          <p class="names">{byCrop(crop.slug).map((p) => p.name).join(', ')}</p>
+        </div>
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .bands {
+    display: flex;
+    gap: 6px;
+    height: clamp(30rem, 72vh, 44rem);
+  }
+  a {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--white);
+    text-decoration: none;
+    background: var(--ink);
+    transition: flex-grow 0.7s var(--ease);
+  }
+  a:hover,
+  a:focus-visible,
+  .bands:not(:hover, :focus-within) a:first-child {
+    flex-grow: 2.3;
+  }
+  a:focus-visible {
+    outline: 4px solid var(--red);
+    outline-offset: -4px;
+  }
+  a :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, #0b1130f2 72%);
+  }
+  div > a > div {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    padding: clamp(1.25rem, 2vw, 2rem);
+  }
+  h3 {
+    font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+    max-width: 7em;
+  }
+  p {
+    max-width: 24em;
+    margin-top: 0.5rem;
+    line-height: 1.35;
+  }
+  .names {
+    display: grid;
+    max-height: 0;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s var(--ease), opacity 0.4s, margin 0.6s var(--ease);
+  }
+  a:hover .names,
+  a:focus-visible .names,
+  .bands:not(:hover, :focus-within) a:first-child .names {
+    max-height: 8rem;
+    margin-top: 1rem;
+    opacity: 1;
+  }
+
+  @media (max-width: 760px) {
+    .bands {
+      flex-direction: column;
+      height: auto;
+    }
+    a {
+      flex: none;
+      height: 15rem;
+    }
+    a::after {
+      inset: 0;
+      background: linear-gradient(#0b113000, #0b1130e6 85%);
+    }
+    h3 {
+      max-width: none;
+      font-size: 1.875rem;
+    }
+    .names {
+      display: none;
+    }
+  }
+</style>

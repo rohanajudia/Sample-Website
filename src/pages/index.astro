@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroField from '../components/HeroField.astro';
+import CropBands from '../components/CropBands.astro';
+import Shelf from '../components/Shelf.astro';
+import FiftyRows from '../components/FiftyRows.astro';
+import DistributorBand from '../components/DistributorBand.astro';
+import NoteList from '../components/NoteList.astro';
+import { products } from '../data/products';
+import { photo } from '../data/photos';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const contour = photo('contour-rows');
+const routes = [
+  { who: 'I grow', what: 'Find a product by crop, then ask our team about use, rate and where to buy it near you.', label: 'Find a product', href: '/products/' },
+  { who: 'I sell', what: 'Add Mitsuki to your counter or territory as a dealer, distributor or retailer.', label: 'Apply to distribute', href: '/distributor/' },
+  { who: 'I own a brand', what: 'Talk to us about private-label packaging for your own fertilizer range.', label: 'Ask about private label', href: '/contact/?topic=private-label' },
+  { who: 'I import or export', what: 'Tell us your country, crops and quantities, and we will discuss supply.', label: 'Start an enquiry', href: '/contact/?topic=trade' },
+];
+---
+
+<Base
+  title="Mitsuki Crop Energy | Crop nutrition from Jamnagar, India"
+  description="Crop nutrition for fruits, vegetables, field crops and nurseries. Browse Mitsuki products by crop, or apply to become a distributor."
+>
+  <HeroField />
+
+  <section class="section crops">
+    <div class="wrap head">
+      <h2 class="h2">What are you growing?</h2>
+      <p class="lead">Every Mitsuki product belongs to one of four crop groups. Start with yours.</p>
+    </div>
+    <CropBands />
+  </section>
+
+  <section class="shelf-section">
+    <div class="wrap head">
+      <h2 class="h2">Meet the packs</h2>
+    </div>
+    <Shelf><a class="btn btn-line" href={url('/products/')}>All {products.length} products</a></Shelf>
+  </section>
+
+  <section class="section years">
+    <div class="wrap">
+      <FiftyRows />
+      <div class="years-text">
+        <h2 class="h2">Fifty years beside the farmer</h2>
+        <div>
+          <p class="lead">
+            In {site.since}, Late Shri Raghavji Bhai Ajudia began distributing fertilizers, seeds and pesticides to farmers. The third
+            generation of his family founded Mitsuki Crop Energy to put its own name on the pack.
+          </p>
+          <a class="btn btn-ink" href={url('/about/')}>Read our story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="routes">
+    <Image src={contour.src} alt={contour.alt} widths={[768, 1280, 1920]} sizes="100vw" format="avif" quality={50} />
+    <div class="wrap">
+      <h2 class="h2">Four ways to work with us</h2>
+      <ul role="list">
+        {routes.map((route) => (
+          <li>
+            <h3>{route.who}</h3>
+            <p>{route.what}</p>
+            <a href={url(route.href)}>{route.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head notes-head">
+        <h2 class="h2">Field notes</h2>
+        <p class="lead">Short, practical guides to feeding a crop well, with sources.</p>
+      </div>
+      <NoteList notes={notes} />
+    </div>
+  </section>
+
+  <DistributorBand />
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .head .lead {
+    max-width: 26em;
+  }
+  .years-text {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .years-text .btn {
+    margin-top: 1.75rem;
+  }
+  .routes {
+    position: relative;
+    padding-block: clamp(8rem, 20vw, 20rem) clamp(1.125rem, 4vw, 4rem);
+    background: #2d5d22;
+  }
+  .routes > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .routes .wrap {
+    position: relative;
+  }
+  .routes h2 {
+    max-width: 8em;
+    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+    color: var(--white);
+    text-shadow: 0 2px 24px #0d2c08;
+  }
+  .routes ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    background: var(--white);
+  }
+  .routes li {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 2.25rem);
+    box-shadow: 0 0 0 0.5px var(--line);
+  }
+  .routes h3 {
+    font-size: var(--step-2);
+  }
+  .routes p {
+    margin-block: 0.75rem 1.25rem;
+  }
+  .routes a {
+    width: fit-content;
+    margin-top: auto;
+    padding-block: 0.35rem;
+    color: var(--red);
+    font-weight: 640;
+  }
+</style>

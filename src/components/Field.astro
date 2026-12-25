@@ -1,0 +1,98 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  hint?: string;
+  autocomplete?: string;
+  options?: { value: string; label: string }[];
+  placeholder?: string;
+  /** Shown when the field is empty. */
+  missing?: string;
+  value?: string;
+  list?: string;
+  wide?: boolean;
+}
+const { name, label, type = 'text', required = false, hint, autocomplete, options = [], placeholder, missing, value, list, wide } = Astro.props;
+const id = `f-${name}`;
+const shared = {
+  id,
+  name,
+  required,
+  'aria-describedby': [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' '),
+  'data-label': label,
+  'data-missing': missing ?? `Enter your ${label.toLowerCase()}.`,
+};
+---
+
+<div class:list={['field', { wide }]}>
+  <label for={id}>{label}{!required && <span> (optional)</span>}</label>
+  {type === 'textarea' ? (
+    <textarea {...shared} rows="5" maxlength="2000"></textarea>
+  ) : type === 'select' ? (
+    <select {...shared} autocomplete={autocomplete as 'on'}>
+      {placeholder && <option value="">{placeholder}</option>}
+      {options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
+    </select>
+  ) : (
+    <input {...shared} type={type} autocomplete={autocomplete as 'on'} list={list} maxlength={type === 'tel' ? undefined : 160} inputmode={type === 'tel' ? 'tel' : undefined} />
+  )}
+  {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="error" id={`${id}-error`}></p>
+</div>
+
+<style>
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-weight: 620;
+    line-height: 1.3;
+  }
+  label span {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 0.9rem 0.55rem;
+    border: 1.5px solid #6d7592;
+    border-radius: 8px;
+    background: var(--white);
+    font-size: max(1rem, 16px);
+    line-height: 1.4;
+  }
+  textarea {
+    resize: vertical;
+  }
+  :is(input, select, textarea):hover {
+    border-color: var(--ink);
+  }
+  [aria-invalid='true'] {
+    border: 2px solid var(--red);
+  }
+  .hint,
+  .error {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .hint {
+    color: var(--ink-soft);
+  }
+  .error {
+    color: var(--red);
+    font-weight: 560;
+  }
+  .error:empty {
+    display: none;
+  }
+</style>

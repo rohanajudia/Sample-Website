@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Field notes | Mitsuki Crop Energy" description="Short, sourced guides on reading N:P:K numbers, leaf spraying, drip mixing and soil sampling.">
+  <section class="head"><div class="wrap"><h1 class="display">Field notes</h1><p class="lead measure">Practical guides you can read before the pump is full. Every one lists its sources.</p></div></section>
+  <div class="wrap list"><NoteList notes={notes} heading="h2" /></div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    background: var(--sky);
+  }
+  .lead {
+    margin-top: 1.25rem;
+  }
+  .list {
+    padding-block: clamp(1.5rem, 4vw, 4rem) var(--section);
+  }
+</style>

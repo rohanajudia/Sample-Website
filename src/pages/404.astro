@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found | Mitsuki Crop Energy" description="This page does not exist.">
+  <section>
+    <div class="wrap">
+      <h1 class="display">Nothing planted here</h1>
+      <p class="lead">This page does not exist, or it has moved.</p>
+      <div class="actions"><a class="btn" href={url('/products/')}>See all products</a><a class="btn btn-line" href={url('/')}>Go to the homepage</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section {
+    display: grid;
+    align-items: center;
+    min-height: 70svh;
+    background: var(--sky);
+  }
+  .lead {
+    margin-block: 1.25rem 2rem;
+  }
+</style>

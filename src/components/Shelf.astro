@@ -1,0 +1,74 @@
+---
+/** Every photographed pack on one long shelf. Scrolls by touch, wheel, keys or buttons. */
+import { products } from '../data/products';
+import ProductTile from './ProductTile.astro';
+import Icon from './Icon.astro';
+const stocked = products.filter((p) => p.pack);
+---
+
+<div class="shelf" data-shelf>
+  <ul role="list" tabindex="0" aria-label="Products, scrolls sideways">
+    {stocked.map((product) => <li><ProductTile product={product} /></li>)}
+  </ul>
+  <div class="wrap keys">
+    <button type="button" class="btn btn-ink" data-dir="-1" aria-label="Previous products"><Icon name="back" /></button>
+    <button type="button" class="btn btn-ink" data-dir="1" aria-label="Next products"><Icon name="arrow" /></button>
+    <slot />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shelf]').forEach((shelf) => {
+    const track = shelf.querySelector('ul')!;
+    const buttons = [...shelf.querySelectorAll<HTMLButtonElement>('[data-dir]')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth - 4;
+      buttons.forEach((b) => (b.disabled = b.dataset.dir === '1' ? track.scrollLeft >= end : track.scrollLeft <= 4));
+    };
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const step = track.querySelector('li')!.offsetWidth * Math.max(1, Math.floor(track.clientWidth / 460));
+        track.scrollBy({ left: step * Number(button.dataset.dir), behavior: calm.matches ? 'auto' : 'smooth' });
+      }),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
+</script>
+
+<style>
+  ul {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  ul::-webkit-scrollbar {
+    display: none;
+  }
+  li {
+    --stage-h: clamp(21rem, 56vh, 33rem);
+    flex: 0 0 clamp(17.5rem, 29vw, 28rem);
+    scroll-snap-align: start;
+  }
+  ul:focus-visible {
+    outline-offset: -4px;
+  }
+  .keys {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .keys button {
+    width: 3.5rem;
+    padding: 0;
+  }
+  .keys button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .keys :global(a) {
+    margin-left: auto;
+  }
+</style>

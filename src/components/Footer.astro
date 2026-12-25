@@ -1,0 +1,88 @@
+---
+import { site, nav, whatsappLink, mapLink } from '../data/site';
+import { crops } from '../data/crops';
+import { url } from '../lib/url';
+import Logo from './Logo.astro';
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="hindi" lang="hi">कण-कण में है पोषण</p>
+    <div class="cols">
+      <div>
+        <Logo width={152} />
+        <address>{site.address.lines.map((line) => <>{line}<br /></>)}</address>
+        <a href={mapLink} target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <nav aria-label="Products by crop">
+        <h2>Products</h2>
+        {crops.map((crop) => <a href={url(`/products/?crop=${crop.slug}`)}>{crop.name}</a>)}
+      </nav>
+      <nav aria-label="Footer">
+        <h2>Company</h2>
+        {nav.slice(1).map((item) => <a href={url(item.href)}>{item.label}</a>)}
+        <a href={url('/distributor/')}>Become a distributor</a>
+        <a href={url('/privacy/')}>Privacy</a>
+      </nav>
+      <div>
+        <h2>Talk to us</h2>
+        <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.instagram.url} target="_blank" rel="noopener">Instagram</a>
+        <a href={site.amazon} target="_blank" rel="noopener">Mitsuki on Amazon.in</a>
+      </div>
+    </div>
+    <p class="note">
+      © {new Date().getFullYear()} {site.name}. This is a sample site for design review. The live site is{' '}
+      <a href="https://mitsukicrop.in/">mitsukicrop.in</a>.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    padding-block: clamp(3rem, 7vw, 6rem) 2rem;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .hindi {
+    font-family: 'Anek Tagline', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif;
+    font-size: min(10.9vw, 11.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2.5rem 2rem;
+    padding-block: 2.5rem;
+  }
+  .cols h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1875rem;
+    font-stretch: 100%;
+    letter-spacing: 0;
+  }
+  .cols :is(nav, div) > a:not(:has(img)) {
+    display: block;
+    width: fit-content;
+    padding-block: 0.3rem;
+    text-decoration-color: #ffffff66;
+  }
+  address {
+    margin-block: 1.25rem 0.5rem;
+    font-style: normal;
+  }
+  .note {
+    padding-top: 1.25rem;
+    border-top: 1px solid #ffffff40;
+    font-size: 0.9375rem;
+    color: #ccd6e6;
+  }
+  .foot :focus-visible {
+    outline-color: var(--white);
+    box-shadow: none;
+  }
+</style>

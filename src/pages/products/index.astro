@@ -1,0 +1,303 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductTile from '../../components/ProductTile.astro';
+import DistributorBand from '../../components/DistributorBand.astro';
+import { crops } from '../../data/crops';
+import { photo } from '../../data/photos';
+import { products, byCrop } from '../../data/products';
+import { url } from '../../lib/url';
+---
+
+<Base title="Products | Mitsuki Crop Energy" description="All Mitsuki crop nutrition products, grouped by crop: fruits, vegetables, field crops, nursery and horticulture.">
+  <div data-range>
+    <section class="head">
+      <div class="wrap">
+        <h1 class="display">Find it by crop</h1>
+        <form class="tools" role="search" data-tools>
+          <fieldset>
+            <legend class="sr">Crop</legend>
+            {[{ slug: 'all', name: 'All' }, ...crops].map((crop) => (
+              <label>
+                <input type="radio" name="crop" value={crop.slug} checked={crop.slug === 'all'} />
+                <span>{crop.name} <small>{crop.slug === 'all' ? products.length : byCrop(crop.slug as 'fruits').length}</small></span>
+              </label>
+            ))}
+          </fieldset>
+          <label class="search">
+            <span class="sr">Search products</span>
+            <input type="search" name="q" placeholder="Search name or ingredient" autocomplete="off" />
+          </label>
+        </form>
+        <p class="sr" role="status" data-count></p>
+      </div>
+    </section>
+
+    {crops.map((crop) => {
+      const list = byCrop(crop.slug);
+      const shown = list.filter((p) => p.pack);
+      const rest = list.filter((p) => !p.pack);
+      const image = photo(crop.photo);
+      return (
+        <section class="group" data-group={crop.slug} aria-labelledby={`crop-${crop.slug}`}>
+          <header>
+            <Image src={image.src} alt={image.alt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 34vw" format="avif" quality={50} loading={crop.slug === 'fruits' ? 'eager' : 'lazy'} />
+            <div>
+              <h2 class="h2" id={`crop-${crop.slug}`}>{crop.name}</h2>
+              <p>{crop.line}</p>
+            </div>
+          </header>
+          {shown.map((product) => (
+            <div data-item data-text={[product.name, product.label?.kind, ...(product.label?.facts.map((f) => f[1]) ?? [])].join(' ').toLowerCase()}>
+              <ProductTile product={product} />
+            </div>
+          ))}
+          <div class="rest" data-rest style={`--tint:${crop.tint}`}>
+            <h3>Also for {crop.name.toLowerCase()}</h3>
+            <ul role="list">
+              {rest.map((product) => (
+                <li data-item data-text={product.name.toLowerCase()}><a href={url(`/products/${product.slug}/`)}>{product.name}</a></li>
+              ))}
+            </ul>
+            <p class="pending">Pack photographs and label details to follow</p>
+          </div>
+        </section>
+      );
+    })}
+
+    <div class="wrap none" data-none hidden>
+      <p class="h3">No product matches that.</p>
+      <p>Try a shorter word, or <a href={url('/contact/?topic=advice')}>ask our team</a> what suits your crop.</p>
+      <button type="button" class="btn btn-ink" data-reset>Show all products</button>
+    </div>
+  </div>
+  <DistributorBand />
+</Base>
+
+<script>
+  import '../../scripts/range';
+</script>
+
+<style>
+  .head {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--sky);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.5rem, 3.5vw, 3rem);
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  fieldset label {
+    position: relative;
+  }
+  fieldset input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  fieldset span {
+    display: block;
+    padding: 0.65rem 1rem 0.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-weight: 620;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  fieldset small {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  fieldset input:hover + span {
+    background: var(--white);
+  }
+  fieldset input:checked + span {
+    background: var(--ink);
+    color: var(--white);
+  }
+  fieldset input:focus-visible + span {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .search {
+    flex: 0 1 21rem;
+  }
+  .search input {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.6rem 1rem 0.45rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--white);
+  }
+  .search input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  .group {
+    --stage-h: clamp(18rem, 30vw, 30rem);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .group > * {
+    grid-column: span var(--span, 4);
+  }
+  /* Three photographed packs plus the header fill two rows of two. */
+  .group[data-group='fruits']:not(.is-filtered) {
+    --span: 6;
+  }
+  header {
+    position: relative;
+    min-height: 24rem;
+    color: var(--white);
+    background: var(--ink);
+  }
+  header :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, #0b1130ed 80%);
+  }
+  header div {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    padding: clamp(1.25rem, 2.2vw, 2.25rem);
+  }
+  header h2 {
+    font-size: clamp(2.25rem, 4vw, 4rem);
+  }
+  header p {
+    margin-top: 0.6rem;
+  }
+  .group > .rest {
+    grid-column: 1 / -1;
+  }
+  .rest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem 6px;
+    align-items: start;
+    padding: clamp(1.5rem, 3vw, 2.75rem) var(--gutter);
+    background: var(--tint);
+  }
+  .rest h3 {
+    font-size: var(--step-1);
+    font-stretch: 104%;
+    line-height: 1.2;
+  }
+  .rest ul {
+    grid-row: span 2;
+  }
+  .rest li {
+    border-top: 1px solid #121a3f59;
+  }
+  .rest li:last-child {
+    border-bottom: 1px solid #121a3f59;
+  }
+  .rest a {
+    display: block;
+    padding-block: 0.7rem 0.5rem;
+    font-size: var(--step-2);
+    font-weight: 720;
+    font-stretch: 108%;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    transition: padding 0.3s var(--ease);
+  }
+  .rest a:hover {
+    padding-left: 0.75rem;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+  .rest .pending {
+    justify-self: start;
+  }
+  .none {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-block: var(--section);
+  }
+
+  @media (max-width: 1000px) {
+    .group,
+    .group[data-group='fruits']:not(.is-filtered) {
+      --span: 1;
+      grid-template-columns: 1fr 1fr;
+    }
+    .group > header,
+    .group[data-group='fruits']:not(.is-filtered) > [data-item]:nth-child(4) {
+      grid-column: 1 / -1;
+    }
+    .group > header {
+      min-height: 17rem;
+    }
+    .rest {
+      column-gap: 2rem;
+    }
+  }
+  @media (max-width: 760px) {
+    .head {
+      padding-bottom: 1rem;
+    }
+    .tools {
+      display: grid;
+      gap: 1rem;
+    }
+    fieldset {
+      flex-wrap: nowrap;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 4px var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .search {
+      grid-row: 1;
+    }
+    .rest {
+      grid-template-columns: 1fr;
+    }
+    .group {
+      --stage-h: 13rem;
+    }
+    .group :global(.tile .text) {
+      padding: 1rem 0.9rem 0.9rem;
+    }
+    .group :global(.tile h3) {
+      font-size: 1.3125rem;
+      overflow-wrap: anywhere;
+    }
+    .group :global(.tile .text p) {
+      font-size: 0.9375rem;
+    }
+    .group :global(.tile .strip) {
+      --rows-h: 1.5rem;
+      padding: 0.6rem 0.9rem;
+    }
+  }
+</style>

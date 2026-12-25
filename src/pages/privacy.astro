@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const endpoint = Boolean(import.meta.env.PUBLIC_FORM_ENDPOINT);
+---
+
+<Base title="Privacy | Mitsuki Crop Energy" description="How this sample website handles your details.">
+  <div class="wrap page">
+    <h1 class="h2">Privacy</h1>
+    <h2>What this website stores</h2>
+    <p>This website sets no cookies and runs no analytics or advertising. It keeps nothing about your visit.</p>
+    <h2>When you fill in a form</h2>
+    {endpoint
+      ? <p>Your details are sent to the form service this site uses, and are used only to answer your enquiry.</p>
+      : <p>Your details stay in your browser until you choose to send them yourself, on WhatsApp or by email. From then on, WhatsApp’s or your email provider’s own privacy terms also apply.</p>}
+    <h2>Maps and other websites</h2>
+    <p>The map on the contact page loads from Google only when you ask for it. Links to Amazon, Instagram, WhatsApp and Google Maps open those companies’ websites.</p>
+    <h2>Your details, your choice</h2>
+    <p>To see or delete details you have sent us, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p class="pending">Placeholder text for the sample site. Have it reviewed before any public launch.</p>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--section);
+  }
+  .page > * {
+    max-width: 42rem;
+  }
+  h2 {
+    margin-block: 2.5rem 0.6rem;
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .pending {
+    margin-top: 3rem;
+  }
+</style>

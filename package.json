@@ -1,0 +1,30 @@
+{
+  "name": "mitsuki-sample-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent redesign of the Mitsuki Crop Energy website. Not the production site.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.63.0",
+    "typescript": "^6.0.3"
+  }
+}
