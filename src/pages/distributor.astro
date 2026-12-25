@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Field from '../components/Field.astro';
+import { countries, indianStates } from '../data/geo';
+import { products } from '../data/products';
+import { site } from '../data/site';
+const options = (list: string[]) => list.map((v) => ({ value: v, label: v }));
+const types = ['Dealer', 'Distributor', 'Agricultural retailer', 'Fertilizer company', 'Importer', 'Exporter', 'Farmer group or cooperative', 'Nursery or garden centre', 'Other'];
+const reasons: [string, string][] = [
+  ['One range, four crop groups', `${products.length} products for fruits, vegetables, field crops and nurseries, so one supplier can serve most of the growers who visit you.`],
+  ['A direct line to the team', 'You deal with Mitsuki itself, by phone, WhatsApp or email.'],
+  ['Product information for your counter', 'We help you explain each pack to the farmer in front of you.'],
+  ['Room for your own label', 'Ask us about private-label packaging if you want to sell under your own brand.'],
+];
+---
+
+<Base title="Become a distributor | Mitsuki Crop Energy" description="Apply to sell Mitsuki crop nutrition as a dealer, distributor, retailer, importer or exporter.">
+  <div class="page">
+    <div class="wrap grid">
+      <div class="pitch">
+        <h1 class="display">Sell what growers need</h1>
+        <p class="lead">Tell us about your business and where you work. We will get in touch to talk about products, prices and supply.</p>
+        <dl>
+          {reasons.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p>Rather talk first? Call <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>.</p>
+      </div>
+      <EnquiryForm heading="Mitsuki distributor application" submit="Review application">
+        <fieldset>
+          <legend>You</legend>
+          <Field name="name" label="Full name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="country" label="Country" type="select" required autocomplete="country-name" options={options(countries)} value="India" />
+          <Field name="mobile" label="Mobile number" type="tel" required autocomplete="tel-national" hint="10 digits, without +91." />
+        </fieldset>
+        <fieldset>
+          <legend>Your business</legend>
+          <Field name="company" label="Company name" required autocomplete="organization" />
+          <Field name="business" label="Business type" type="select" required placeholder="Choose one" options={options(types)} missing="Choose your business type." />
+          <Field name="address" label="Address" required autocomplete="street-address" wide />
+          <Field name="city" label="City" required autocomplete="address-level2" />
+          <div data-when="india"><Field name="state" label="State" type="select" required placeholder="Choose a state" options={options(indianStates)} missing="Choose your state." /></div>
+          <div data-when="abroad" hidden><Field name="region" label="State or region" required autocomplete="address-level1" /></div>
+        </fieldset>
+        <fieldset>
+          <legend>Your market</legend>
+          <Field name="message" label="Message" type="textarea" wide hint="For example: the area you cover, the main crops there, and the products you want to stock." />
+        </fieldset>
+      </EnquiryForm>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    background: var(--red);
+    color: var(--white);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  }
+  .pitch {
+    position: sticky;
+    top: 7rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 1.4rem + 5.4vw, 6.25rem);
+  }
+  .lead {
+    max-width: 28em;
+    margin-top: 1.5rem;
+  }
+  dl {
+    margin-block: 2.25rem 1.75rem;
+  }
+  dl div {
+    padding-block: 0.9rem 0.8rem;
+    border-top: 1px solid #ffffff73;
+  }
+  dt {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  dd {
+    max-width: 34em;
+    line-height: 1.45;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+    .pitch {
+      position: static;
+    }
+    .grid > :global(.enquiry) {
+      margin-inline: calc(var(--gutter) * -1);
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import type { Product } from '../data/products';
+import { cropBySlug } from '../data/crops';
+import { url } from '../lib/url';
+import Pack from './Pack.astro';
+import Rows from './Rows.astro';
+interface Props {
+  product: Product;
+  heading?: 'h2' | 'h3';
+}
+const { product, heading: Heading = 'h3' } = Astro.props;
+const ground = product.pack?.ground ?? cropBySlug(product.crop).tint;
+---
+
+<a class:list={['tile', product.pack?.ink === 'light' && 'on-dark']} href={url(`/products/${product.slug}/`)} style={`--ground:${ground}`}>
+  <div class="stage"><Pack product={product} transition /></div>
+  <div class="text">
+    <Heading>{product.name}</Heading>
+    <p>{product.label?.kind ?? 'Details being confirmed'}</p>
+  </div>
+  {product.analysis && <div class="strip"><Rows analysis={product.analysis} /></div>}
+</a>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--ground);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .on-dark {
+    color: var(--white);
+  }
+  .stage {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    height: var(--stage-h, clamp(17rem, 27vw, 27rem));
+    padding: clamp(1.25rem, 2.4vw, 2.5rem) 1.25rem 0;
+  }
+  .stage > :global(*) {
+    transition: transform 0.5s var(--ease);
+  }
+  .tile:hover .stage > :global(*) {
+    transform: translateY(-10px) scale(1.02);
+  }
+  .text {
+    margin-top: auto;
+    padding: 1.5rem 1.5rem 1.35rem;
+  }
+  .text :is(h2, h3) {
+    font-size: var(--step-2);
+  }
+  .text p {
+    margin-top: 0.35rem;
+    line-height: 1.3;
+  }
+  .tile:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  .strip {
+    --rows-h: 2.25rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--white);
+  }
+</style>

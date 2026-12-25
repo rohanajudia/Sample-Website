@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+interface Props {
+  width?: number;
+}
+const { width = 128 } = Astro.props;
+---
+
+<Image src={logo} alt="Mitsuki, Growing Strong" width={width} densities={[1, 2, 3]} format="webp" quality={90} loading="eager" />

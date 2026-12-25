@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'arrow' | 'back' | 'out' | 'menu' | 'close' | 'whatsapp' | 'grid' | 'phone' | 'mail' | 'pin';
+  size?: number;
+}
+const { name, size = 20 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  arrow: 'M4 12h16M13 5l7 7-7 7',
+  back: 'M20 12H4M11 5l-7 7 7 7',
+  out: 'M7 17 17 7M8 7h9v9',
+  menu: 'M4 8h16M4 16h16',
+  close: 'M6 6l12 12M18 6 6 18',
+  grid: 'M6 4v16M12 9v11M18 6v14',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  pin: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z',
+  whatsapp:
+    'M4 20l1.200-4.200A8 8 0 1 1 8.300 19L4 20ZM9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2.200-1.100-.9.900a5 5 0 0 1-2.300-2.300l.9-.9L10.700 7.700 9 8.500Z',
+};
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]}></path></svg>

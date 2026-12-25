@@ -1,0 +1,68 @@
+---
+/** A pack photograph, or an unmistakable blank label when there is none yet. */
+import { Image } from 'astro:assets';
+import { packImage, type Product } from '../data/products';
+interface Props {
+  product: Product;
+  height?: number;
+  eager?: boolean;
+  transition?: boolean;
+}
+const { product, height = 640, eager = false, transition = false } = Astro.props;
+const image = packImage(product);
+const name = transition ? `view-transition-name:pack-${product.slug}` : undefined;
+---
+
+{image ? (
+  <Image class="pack" src={image} alt={`${product.name} pack`} height={Math.min(height, image.height)} format="avif" quality={64} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} style={name} />
+) : (
+  <div class="blank" style={name}>
+    <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 25 }, (_, i) => <rect x={i * 8} width="4" height="40" />)}
+    </svg>
+    <p>{product.name}</p>
+    <small>Pack photograph to follow</small>
+  </div>
+)}
+
+<style>
+  .pack {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 16px #0a122e40);
+  }
+  .blank {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 7%;
+    border: 2px dashed currentColor;
+    border-radius: var(--radius);
+    background: #ffffff8c;
+    text-align: left;
+  }
+  .blank svg {
+    width: 100%;
+    height: 16%;
+    fill: currentColor;
+    opacity: 0.85;
+  }
+  .blank p {
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-stretch: 108%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .blank small {
+    font-size: 0.9375rem;
+    font-weight: 540;
+    line-height: 1.25;
+  }
+</style>

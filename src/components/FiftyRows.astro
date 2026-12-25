@@ -1,0 +1,52 @@
+---
+/** Fifty rows, one for each year from 1976 to 2026, cut from a single field. */
+import { Image } from 'astro:assets';
+import { photo } from '../data/photos';
+const field = photo('red-soil-field');
+---
+
+<figure>
+  <Image src={field.src} alt={field.alt} widths={[640, 1200]} sizes="100vw" format="avif" quality={50} />
+  <figcaption><b>1976</b><span>One row for each year in the trade</span><b>2026</b></figcaption>
+</figure>
+
+<style>
+  figure :global(img) {
+    width: 100%;
+    height: clamp(12rem, 32vw, 30rem);
+    object-fit: cover;
+    object-position: 50% 70%;
+    mask: linear-gradient(90deg, #000 74%, transparent 0) 0 0 / 2% 100%;
+  }
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.9rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  b {
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-stretch: 112%;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      figure :global(img) {
+        animation: sow linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 42%;
+      }
+      @keyframes sow {
+        from {
+          clip-path: polygon(0 60%, 100% 100%, 100% 100%, 0 100%);
+        }
+        to {
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+      }
+    }
+  }
+</style>

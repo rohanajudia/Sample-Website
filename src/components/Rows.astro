@@ -1,0 +1,53 @@
+---
+/** A pack analysis drawn as one hundred rows. */
+import type { Analysis } from '../data/products';
+import { bands, nutrientName, describe } from '../lib/rows';
+interface Props {
+  analysis: Analysis;
+  labels?: boolean;
+}
+const { analysis, labels = false } = Astro.props;
+const list = bands(analysis).filter((band) => band.count > 0);
+---
+
+<div class:list={['rows', { labelled: labels }]}>
+  <svg viewBox="0 0 400 100" preserveAspectRatio="none" role="img" aria-label={describe(analysis)}>
+    {list.flatMap((band) =>
+      Array.from({ length: band.count }, (_, i) => {
+        const h = band.key === 'rest' ? 40 : 100;
+        return <rect x={(band.start + i) * 4} y={100 - h} width="2.6" height={h} fill={`var(--${band.key})`} />;
+      }),
+    )}
+  </svg>
+  {labels && (
+    <ul role="list" aria-hidden="true">
+      {list.map((band) => (
+        <li style={`flex-grow:${band.count}`}><b>{band.count}</b> <span>{nutrientName[band.key]}</span></li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  svg {
+    width: 100%;
+    height: var(--rows-h, 2.5rem);
+  }
+  ul {
+    display: flex;
+    margin-top: 0.6rem;
+  }
+  li {
+    flex-basis: 0;
+    min-width: min-content;
+    padding-right: 0.5rem;
+    line-height: 1.2;
+  }
+  b {
+    display: block;
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-stretch: 110%;
+    line-height: 1;
+  }
+</style>

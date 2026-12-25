@@ -1,0 +1,245 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import DistributorBand from '../components/DistributorBand.astro';
+import { photo } from '../data/photos';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+const founder = photo('founder-raghavji-bhai-ajudia');
+const field = photo('women-farmers');
+const values: [string, string][] = [
+  ['Trust', 'We respect the relationships built with farmers and business partners across three generations.'],
+  ['Quality', 'Quality sits at the centre of our product choices and our long-term commitments.'],
+  ['Commitment to farmers', 'Farming changes, and so do its needs. We keep listening, and we answer in plain words.'],
+];
+const work: [string, string][] = [
+  ['Crop nutrition', 'Water-soluble N.P.K. fertilizers, micronutrient and humic products, and products for flowering and fruiting.'],
+  ['Marketing and distribution', 'We supply through dealers and distributors, so growers can buy close to home.'],
+  ['Private-label packaging', 'Fertilizer packed for companies that sell under their own brand.'],
+  ['Product solutions', 'We help agricultural businesses choose products that suit their crops and customers.'],
+];
+---
+
+<Base title="About | Mitsuki Crop Energy" description="A family that has worked with farmers since 1976, and the crop nutrition company its third generation founded in Jamnagar, Gujarat.">
+  <section class="open">
+    <div class="wrap">
+      <h1 class="year"><span class="sr">About Mitsuki: a family trade since </span>1976</h1>
+      <div class="story">
+        <figure>
+          <Image src={founder.src} alt={founder.alt} widths={[400, 600]} sizes="(max-width: 760px) 70vw, 28vw" loading="eager" quality={82} />
+          <figcaption><b>Late Shri Raghavji Bhai Ajudia</b><br />Founder of the family business</figcaption>
+        </figure>
+        <div class="telling">
+          <p class="h3">It started with a distributor of fertilizers, seeds and pesticides, and the farmers he served.</p>
+          <p>
+            In {site.since}, Late Shri Raghavji Bhai Ajudia set up as a distributor for major Indian and multinational companies. The
+            business grew the way trust grows in farming: one season, one customer at a time.
+          </p>
+          <p>
+            Later, the third generation of the family founded Mitsuki Crop Energy. After decades of distributing other companies’ products,
+            the family now puts its own name on the pack.
+          </p>
+          <p>
+            Today we work from GIDC Phase-2 in Dared, Jamnagar, supplying crop nutrition for fruits, vegetables, field crops and nurseries.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aims">
+    <Image src={field.src} alt={field.alt} widths={[768, 1280, 1920]} sizes="100vw" format="avif" quality={50} />
+    <div class="wrap">
+      <div>
+        <h2>Our mission</h2>
+        <p>To help farmers grow stronger, healthier crops with nutrition they can rely on, and clear advice on how to use it.</p>
+      </div>
+      <div>
+        <h2>Our vision</h2>
+        <p>To be a trusted name in crop nutrition, known for products that farmers choose again next season.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2">What we do</h2>
+      <dl>{work.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section values">
+    <div class="wrap split">
+      <h2 class="h2">What we hold on to</h2>
+      <dl>{values.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2">Still to come</h2>
+      <div>
+        <p class="lead">Importers and distributors often ask for more detail. We will publish it here once it is confirmed.</p>
+        <ul role="list" class="todo">
+          {['Registrations and licences', 'Product test reports', 'Facility and packing details', 'Team and contacts by region'].map((item) => (
+            <li>{item} <span class="pending">To be confirmed</span></li>
+          ))}
+        </ul>
+        <a class="btn btn-ink" href={url('/contact/?topic=trade')}>Ask for documents</a>
+      </div>
+    </div>
+  </section>
+
+  <DistributorBand />
+</Base>
+
+<style>
+  .open {
+    overflow: clip;
+    padding-bottom: var(--section);
+    background: var(--sky);
+  }
+  .year {
+    margin-left: -0.05em;
+    padding-top: clamp(1.5rem, 3vw, 3rem);
+    color: var(--red);
+    font-size: clamp(8rem, 36.5vw, 37rem);
+    font-weight: 780;
+    font-stretch: 125%;
+    line-height: 0.8;
+    letter-spacing: -0.055em;
+    font-variant-numeric: lining-nums;
+  }
+  @media (max-width: 760px) {
+    .year {
+      font-stretch: 100%;
+      font-size: 41vw;
+    }
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: clamp(1.5rem, 6vw, 6rem);
+  }
+  figure {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(-9rem, -8vw, -2rem);
+  }
+  figure :global(img) {
+    width: 100%;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    line-height: 1.35;
+  }
+  .telling {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(1.5rem, 4vw, 4rem);
+  }
+  .telling .h3 {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    font-stretch: 108%;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+  }
+  .telling p:not(.h3) {
+    max-width: 38em;
+  }
+  .aims {
+    position: relative;
+    padding-block: clamp(20rem, 46vw, 46rem) clamp(1.125rem, 4vw, 4rem);
+    background: #4e6f9e;
+  }
+  .aims > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .aims .wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.25rem;
+  }
+  .aims .wrap > div {
+    padding: clamp(1.5rem, 3.5vw, 3.25rem);
+    background: var(--white);
+  }
+  .aims h2 {
+    font-size: 1.1875rem;
+    font-stretch: 100%;
+    letter-spacing: 0;
+  }
+  .aims p {
+    margin-top: 0.75rem;
+    font-size: var(--step-2);
+    font-weight: 640;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.35rem 2rem;
+    padding-block: 1.35rem 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+  dl > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .values {
+    background: #f4b826;
+  }
+  .values dl > div {
+    border-color: #121a3f73;
+  }
+  .todo {
+    margin-block: 1.5rem 2rem;
+  }
+  .todo li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.8rem 0.7rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    .story,
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .aims {
+      padding-block: 0;
+      background: var(--sky);
+    }
+    .aims > :global(img) {
+      position: static;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-position: 85% 50%;
+    }
+    .aims .wrap {
+      padding: 1.125rem;
+    }
+    figure {
+      width: 68%;
+      margin-top: -1rem;
+    }
+  }
+</style>

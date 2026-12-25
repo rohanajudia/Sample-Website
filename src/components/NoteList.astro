@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { photo, type PhotoKey } from '../data/photos';
+import { url } from '../lib/url';
+interface Props {
+  notes: CollectionEntry<'notes'>[];
+  heading?: 'h2' | 'h3';
+}
+const { notes, heading: Heading = 'h3' } = Astro.props;
+---
+
+<ul role="list">
+  {notes.map((note) => (
+    <li>
+      <a href={url(`/notes/${note.id}/`)}>
+        <Image src={photo(note.data.photo as PhotoKey).src} alt="" widths={[200, 400, 640]} sizes="(max-width: 760px) 30vw, 18rem" format="avif" quality={50} />
+        <div>
+          <Heading>{note.data.title}</Heading>
+          <p>{note.data.summary}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    border-top: 1px solid var(--line);
+  }
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 4rem);
+    align-items: center;
+    padding-block: 1.25rem;
+    text-decoration: none;
+  }
+  a :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.5rem 3rem;
+    align-items: center;
+  }
+  :is(h2, h3) {
+    font-size: var(--step-2);
+    line-height: 1.06;
+  }
+  a:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  @media (max-width: 760px) {
+    a {
+      grid-template-columns: 30vw minmax(0, 1fr);
+      align-items: start;
+    }
+    a :global(img) {
+      aspect-ratio: 1;
+    }
+    :is(h2, h3) {
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    p {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Field from '../components/Field.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink, mapLink, mapEmbed } from '../data/site';
+import { products } from '../data/products';
+const topics = [
+  { value: 'advice', label: 'Advice on a crop or product' },
+  { value: 'buy', label: 'Price, stock or where to buy' },
+  { value: 'private-label', label: 'Private-label packaging' },
+  { value: 'trade', label: 'Import or export' },
+  { value: 'other', label: 'Something else' },
+];
+---
+
+<Base title="Contact | Mitsuki Crop Energy" description="Call, WhatsApp, email or write to Mitsuki Crop Energy in GIDC Phase-2, Dared, Jamnagar, Gujarat.">
+  <section class="intro">
+    <div class="wrap">
+      <h1 class="display">Ask us anything about feeding a&nbsp;crop</h1>
+      <ul role="list">
+        <li><a href={`tel:${site.phone.tel}`}><Icon name="phone" size={26} /><span>Call</span><b>{site.phone.display}</b></a></li>
+        <li><a href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={26} /><span>WhatsApp</span><b>{site.phone.display}</b></a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" size={26} /><span>Email</span><b>{site.email}</b></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="body">
+    <div class="wrap grid">
+      <EnquiryForm heading="Mitsuki website enquiry" submit="Review message">
+        <fieldset>
+          <legend>Write to us</legend>
+          <Field name="topic" label="Topic" type="select" required placeholder="Choose one" options={topics} missing="Choose a topic." />
+          <Field name="product" label="Product" list="product-names" />
+          <Field name="name" label="Full name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="country" label="Country" type="select" required options={[{ value: 'India', label: 'India' }, { value: 'Other', label: 'Outside India' }]} value="India" />
+          <Field name="mobile" label="Mobile number" type="tel" required autocomplete="tel-national" hint="10 digits, without +91." />
+          <Field name="message" label="Message" type="textarea" required wide missing="Write your message." />
+        </fieldset>
+        <datalist id="product-names">{products.map((p) => <option value={p.name} />)}</datalist>
+      </EnquiryForm>
+
+      <div class="place">
+        <h2 class="h3">Where to find us</h2>
+        <address>{site.address.lines.map((line) => <>{line}<br /></>)}</address>
+        <a class="btn btn-ink" href={mapLink} target="_blank" rel="noopener"><Icon name="pin" />Get directions</a>
+        <div class="map" data-map={mapEmbed}>
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {Array.from({ length: 34 }, (_, i) => <path d={`M${i * 16 - 60} 310 Q ${i * 13 - 10} 150 ${i * 17 - 90} -10`} />)}
+          </svg>
+          <button type="button" class="btn btn-white">Show the map</button>
+          <p>The map comes from Google, which will see your IP address.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((box) =>
+    box.querySelector('button')!.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.map!;
+      frame.title = 'Map of GIDC Phase-2, Dared, Jamnagar';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(frame);
+      frame.focus();
+    }),
+  );
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    background: var(--ink);
+    color: var(--white);
+  }
+  h1 {
+    max-width: 10.5em;
+    font-size: clamp(2.75rem, 1.3rem + 5.6vw, 6.5rem);
+  }
+  .intro ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid #ffffff66;
+  }
+  .intro li a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.9rem;
+    align-items: center;
+    padding-block: 1.25rem;
+    text-decoration: none;
+  }
+  .intro li b {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    font-size: var(--step-1);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .intro li a:hover b {
+    text-decoration: underline;
+  }
+  .intro :focus-visible {
+    outline-color: var(--white);
+    box-shadow: none;
+  }
+  .body {
+    padding-block: clamp(1.25rem, 5vw, 5rem);
+    background: var(--sky);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  address {
+    margin-block: 1.25rem 1.5rem;
+    font-size: var(--step-1);
+    font-style: normal;
+    line-height: 1.4;
+  }
+  .map {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    min-height: 22rem;
+    margin-top: 2rem;
+    overflow: hidden;
+    background: #2f7238;
+    color: var(--white);
+    text-align: center;
+  }
+  .map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #1f5a2a;
+    stroke-width: 6;
+  }
+  .map > :not(svg) {
+    position: relative;
+  }
+  .map p {
+    max-width: 20em;
+    padding: 0.35rem 0.7rem 0.2rem;
+    background: #1c4a24;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .grid > :global(.enquiry) {
+      margin-inline: calc(var(--gutter) * -1);
+    }
+    .body {
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,299 @@
+@font-face {
+  font-family: 'Anek';
+  src: url('../assets/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+/* Only the brand line is set in Devanagari, so only its glyphs are shipped. */
+@font-face {
+  font-family: 'Anek Tagline';
+  src: url('../assets/fonts/anek-devanagari-tagline.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+@font-face {
+  font-family: 'Anek Fallback';
+  src: local('Arial');
+  ascent-override: 92%;
+  descent-override: 28%;
+  size-adjust: 94%;
+}
+
+:root {
+  --sky: #dce8f1;
+  --sky-deep: #c2d5e3;
+  --white: #fff;
+  --ink: #121a3f;
+  --ink-soft: #434c6d;
+  --line: #121a3f29;
+  --red: #cb1f2d;
+  --red-deep: #a9141f;
+
+  /* One colour per nutrient, used everywhere rows are drawn */
+  --n: #2b8a3e;
+  --p: #cb1f2d;
+  --k: #0a7787;
+  --rest: #121a3f24;
+
+  --font: 'Anek', 'Anek Tagline', 'Anek Fallback', sans-serif;
+  --gutter: clamp(1.125rem, 4vw, 4rem);
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --radius: 14px; /* the rounded frame of the logo */
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+
+  --step-0: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --step-2: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  --step-3: clamp(2.375rem, 1.6rem + 3.4vw, 4.5rem);
+  --step-4: clamp(3rem, 1.5rem + 6.6vw, 7.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 var(--step-0) / 1.55 var(--font);
+  font-synthesis: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+ul[role='list'] {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 740;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white);
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.display {
+  font-size: var(--step-4);
+  line-height: 0.92;
+  letter-spacing: -0.032em;
+}
+
+.h2 {
+  font-size: var(--step-3);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+}
+
+.h3 {
+  font-size: var(--step-2);
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.42;
+}
+
+.measure {
+  max-width: 34em;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.25rem;
+  padding: 0.55rem 1.4rem 0.5rem;
+  border: 2px solid var(--btn-line, var(--btn-bg, var(--red)));
+  border-radius: var(--radius);
+  background: var(--btn-bg, var(--red));
+  color: var(--btn-ink, var(--white));
+  font-weight: 640;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--btn-hover, var(--red-deep));
+  border-color: var(--btn-hover, var(--red-deep));
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn-ink {
+  --btn-bg: var(--ink);
+  --btn-hover: #27326b;
+}
+
+.btn-line {
+  --btn-bg: transparent;
+  --btn-line: currentColor;
+  --btn-ink: currentColor;
+  --btn-hover: #121a3f14;
+}
+
+.btn-white {
+  --btn-bg: var(--white);
+  --btn-ink: var(--ink);
+  --btn-hover: var(--sky);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Marks content the company still has to supply. */
+.pending {
+  display: inline-block;
+  padding: 0.12em 0.55em 0.05em;
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pack from '../../components/Pack.astro';
+import Rows from '../../components/Rows.astro';
+import ProductTile from '../../components/ProductTile.astro';
+import Icon from '../../components/Icon.astro';
+import { cropBySlug } from '../../data/crops';
+import { products, byCrop, type Product } from '../../data/products';
+import { site, whatsappLink } from '../../data/site';
+import { url } from '../../lib/url';
+
+export const getStaticPaths = () => products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+const { product } = Astro.props as { product: Product };
+const crop = cropBySlug(product.crop);
+const siblings = byCrop(product.crop).filter((p) => p !== product);
+const others = [...siblings.filter((p) => p.pack), ...siblings.filter((p) => !p.pack)].slice(0, 3);
+const ground = product.pack?.ground ?? crop.tint;
+const pending = ['How to apply', 'Rate and timing', ...(product.label ? [] : ['What it contains']), 'Pack sizes', 'Storage and safety'];
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Products', item: abs('/products/') },
+      { '@type': 'ListItem', position: 2, name: crop.name, item: abs(`/products/?crop=${crop.slug}`) },
+      { '@type': 'ListItem', position: 3, name: product.name },
+    ],
+  },
+];
+const ask = `/contact/?topic=advice&product=${encodeURIComponent(product.name)}`;
+---
+
+<Base
+  title={`${product.name} | Mitsuki Crop Energy`}
+  description={`${product.name}${product.label ? `, ${product.label.kind.toLowerCase()},` : ''} from Mitsuki Crop Energy. Listed for ${crop.name.toLowerCase()}. Ask our team about use, rate and availability.`}
+  schema={schema}
+>
+  <article class="grid">
+    <div class:list={['stage', product.pack?.ink === 'light' && 'on-dark']} style={`--ground:${ground}`}>
+      <Pack product={product} height={900} eager transition />
+    </div>
+    <div class="info">
+      <nav aria-label="Breadcrumb"><a href={url('/products/')}>Products</a> <span aria-hidden="true">/</span> <a href={url(`/products/?crop=${crop.slug}`)}>{crop.name}</a></nav>
+      <h1 class="h2">{product.name}</h1>
+      <p class="lead">{product.label ? `${product.label.kind}. Listed for ${crop.name.toLowerCase()}.` : `Crop nutrition listed for ${crop.name.toLowerCase()}.`}</p>
+      <div class="actions">
+        <a class="btn" href={url(ask)}>Ask about this product</a>
+        <a class="btn btn-line" href={whatsappLink(`Hello Mitsuki, I would like to know more about ${product.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+      </div>
+
+      {product.analysis && (
+        <section>
+          <h2>What is in 100 grams</h2>
+          <p class="soft">Each row is one gram, from the N:P:K figures printed on the pack.</p>
+          <Rows analysis={product.analysis} labels />
+          <p class="more"><a href={url('/notes/how-to-read-npk-numbers/')}>How to read N:P:K numbers</a></p>
+        </section>
+      )}
+
+      {product.label && (
+        <section>
+          <h2>Printed on the pack</h2>
+          <dl>{product.label.facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+        </section>
+      )}
+
+      <section>
+        <h2>Being confirmed</h2>
+        <p class="soft">We publish these once they are checked against the label. Until then, follow the pack or ask us.</p>
+        <ul role="list">{pending.map((item) => <li>{item} <span class="pending">To be confirmed</span></li>)}</ul>
+      </section>
+
+      <p class="shop">Mitsuki also sells online at its <a href={site.amazon} target="_blank" rel="noopener">Amazon.in store</a>.</p>
+    </div>
+  </article>
+
+  <section class="others">
+    <div class="wrap"><h2 class="h3">More for {crop.name.toLowerCase()}</h2><a href={url(`/products/?crop=${crop.slug}`)}>See all {siblings.length + 1}</a></div>
+    <div class="tiles">{others.map((other) => <ProductTile product={other} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .stage {
+    position: sticky;
+    top: 5rem;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    height: calc(100svh - 5rem);
+    max-height: 62rem;
+    padding: clamp(1.5rem, 5vw, 5rem);
+    background: var(--ground);
+  }
+  .on-dark {
+    color: var(--white);
+  }
+  .info {
+    padding: clamp(1.5rem, 4vw, 4rem) var(--gutter) clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem);
+  }
+  nav a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+  h1 {
+    margin-block: 1.25rem 1rem;
+    font-size: clamp(2.75rem, 1.5rem + 4vw, 5.25rem);
+  }
+  .actions {
+    margin-top: 1.75rem;
+  }
+  .info section {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .info h2 {
+    margin-bottom: 0.6rem;
+    font-size: var(--step-1);
+    font-stretch: 106%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .info :global(.rows) {
+    --rows-h: clamp(7rem, 12vw, 11rem);
+    margin-top: 1.25rem;
+  }
+  .more {
+    margin-top: 0.9rem;
+  }
+  dl div,
+  .info li {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.5fr) 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.75rem 0.6rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  dt {
+    color: var(--ink-soft);
+  }
+  dd {
+    font-weight: 620;
+  }
+  .info ul {
+    margin-top: 1rem;
+  }
+  .info li {
+    display: flex;
+    justify-content: space-between;
+  }
+  .shop {
+    margin-top: 2rem;
+  }
+  .others {
+    background: var(--white);
+  }
+  .others .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) 1.5rem;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stage {
+      position: static;
+      height: 56svh;
+      min-height: 21rem;
+      padding: 1.5rem;
+    }
+    .info {
+      padding-inline: var(--gutter);
+    }
+    .tiles {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 74vw;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .tiles > :global(*) {
+      scroll-snap-align: start;
+    }
+  }
+</style>
