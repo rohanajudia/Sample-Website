@@ -71,13 +71,13 @@ enquiries would land in the production sheet.
 
 ## Publish a preview
 
-`dist/` is plain files and works on any static host. For GitHub Pages:
+Every push to `main` builds the site and publishes it to <https://rohanajudia.github.io/Sample-Website/>
+(see `.github/workflows/pages.yml`).
 
-```bash
-SITE_URL=https://rohanajudia.github.io BASE_PATH=/Sample-Website npm run build
-```
+Switch it on once: **Settings > Pages > Build and deployment > Source: GitHub Actions**. Then open
+**Actions > Publish sample site > Run workflow**.
 
-Nothing has been published yet, and no deployment is set up.
+The address is public, but search engines are told to ignore it. `dist/` is plain files, so any other static host works too.
 
 ## Technology
 
