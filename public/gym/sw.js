@@ -1,8 +1,10 @@
 // Offline cache: answers from the saved copy at once, then refreshes it in the background.
-// An update therefore shows the next time the app is opened.
+// Change VERSION with every release: the page then offers the update straight away.
 // The name includes the folder, because other sites on the same address share cache storage.
+const VERSION = '2';
 const CACHE = 'gym-coach ' + self.registration.scope;
 const FILES = [
+  "fonts/barlow-condensed-800-italic.woff2",
   "./",
   "manifest.webmanifest",
   "icons/icon-192.png",
@@ -17,7 +19,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
