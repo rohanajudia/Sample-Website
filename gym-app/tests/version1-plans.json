@@ -1,0 +1,184 @@
+[
+ {
+  "a": {
+   "exp": "2",
+   "gap": "y",
+   "lifts": [
+    "sq",
+    "bp",
+    "rd"
+   ],
+   "push": "1",
+   "pull": "2",
+   "inj": [],
+   "flag": [],
+   "miss": [],
+   "time": "75",
+   "sleep": "2"
+  },
+  "plans": [
+   [
+    "bench 4x6-8 r150, incsmith 3x8-10 r120, cfly 3x12-15 r75, latdb 3x12-15 r60, pushdown 3x10-12 r75, ccrunch 3x12-15 r60",
+    "pullup 3x6-10 r120, cabrow 3x8-10 r120, sapd 2x12-15 r75, revpec 3x12-15 r60, ezcurl 3x8-12 r75, hammer 2x10-12 r60",
+    "squat 4x6-8 r180, legpress 3x10-12 r120, legext 3x12-15 r75, securl 3x10-12 r75, stcalf 4x8-12 r60",
+    "dbohp 4x6-10 r120, mpress 3x8-12 r120, latcab 3x12-15 r60, pushup 2x8-20 r75, ohcab 3x10-12 r75, hkr 3x8-15 r60",
+    "csrow 4x8-10 r120, npulldown 3x8-12 r120, facepull 3x12-15 r60, incurl 3x10-12 r75, preacher 2x12-15 r60",
+    "rdl 4x8-10 r150, thrust 3x8-12 r120, lunge 2x10-12 r90, lycurl 3x10-12 r75, secalf 4x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "bench 4x6-8 r150, incsmith 3x8-10 r120, cfly 3x12-15 r75, latdb 3x12-15 r60, pushdown 3x10-12 r75, ccrunch 3x12-15 r60",
+    "pullup 3x6-10 r120, cabrow 3x8-10 r120, sapd 2x12-15 r75, revpec 3x12-15 r60, ezcurl 3x8-12 r75, hammer 2x10-12 r60",
+    "squat 4x6-8 r180, legpress 3x10-12 r120, legext 3x12-15 r75, securl 3x10-12 r75, stcalf 4x8-12 r60",
+    "dbohp 4x6-10 r120, mpress 3x8-12 r120, latcab 3x12-15 r60, pushup 2x8-20 r75, ohcab 3x10-12 r75, hkr 3x8-15 r60",
+    "csrow 4x8-10 r120, npulldown 3x8-12 r120, facepull 3x12-15 r60, incurl 3x10-12 r75, preacher 2x12-15 r60",
+    "rdl 4x8-10 r150, thrust 3x8-12 r120, lunge 2x10-12 r90, lycurl 3x10-12 r75, secalf 4x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "bench 2x6-8 r150, incsmith 2x8-10 r120, cfly 2x12-15 r75, latdb 2x12-15 r60, pushdown 2x10-12 r75, ccrunch 2x12-15 r60",
+    "pullup 2x6-10 r120, cabrow 2x8-10 r120, sapd 1x12-15 r75, revpec 2x12-15 r60, ezcurl 2x8-12 r75, hammer 1x10-12 r60",
+    "squat 2x6-8 r180, legpress 2x10-12 r120, legext 2x12-15 r75, securl 2x10-12 r75, stcalf 2x8-12 r60",
+    "dbohp 2x6-10 r120, mpress 2x8-12 r120, latcab 2x12-15 r60, pushup 1x8-20 r75, ohcab 2x10-12 r75, hkr 2x8-15 r60",
+    "csrow 2x8-10 r120, npulldown 2x8-12 r120, facepull 2x12-15 r60, incurl 2x10-12 r75, preacher 1x12-15 r60",
+    "rdl 2x8-10 r150, thrust 2x8-12 r120, lunge 1x10-12 r90, lycurl 2x10-12 r75, secalf 2x12-15 r60, pallof 1x10-12 r45"
+   ]
+  ]
+ },
+ {
+  "a": {
+   "exp": "0",
+   "gap": "y",
+   "lifts": [],
+   "push": "0",
+   "pull": "0",
+   "inj": [
+    "s",
+    "k"
+   ],
+   "flag": [],
+   "miss": [],
+   "time": "60",
+   "sleep": "1"
+  },
+  "plans": [
+   [
+    "dbbench 2x6-8 r150, mpress 2x8-10 r120, squeeze 2x12-15 r75, latdb 2x12-15 r60, pushdown 2x10-12 r75, ccrunch 2x12-15 r60",
+    "pulldown 3x6-10 r120, cabrow 2x8-10 r120, sapd 2x12-15 r75, revpec 2x12-15 r60, ezcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "legpress 3x6-8 r180, stepup 3x10-12 r120, wallsit 2x20-45 r75, securl 2x10-12 r75, stcalf 2x8-12 r60",
+    "landmine 3x6-10 r120, mpress 2x8-12 r120, latcab 2x12-15 r60, incpush 2x8-20 r75, pushdown 2x10-12 r75, capt 2x8-15 r60",
+    "csrow 3x8-10 r120, npulldown 3x8-12 r120, facepull 2x12-15 r60, dbcurl 2x10-12 r75, preacher 2x12-15 r60",
+    "dbrdl 2x8-10 r150, thrust 2x8-12 r120, stepup 2x10-12 r90, lycurl 2x10-12 r75, secalf 2x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "dbbench 2x6-8 r150, mpress 2x8-10 r120, squeeze 2x12-15 r75, latdb 2x12-15 r60, pushdown 2x10-12 r75, ccrunch 2x12-15 r60",
+    "pulldown 3x6-10 r120, cabrow 2x8-10 r120, sapd 2x12-15 r75, revpec 2x12-15 r60, ezcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "legpress 3x6-8 r180, stepup 3x10-12 r120, wallsit 2x20-45 r75, securl 2x10-12 r75, stcalf 2x8-12 r60",
+    "landmine 3x6-10 r120, mpress 2x8-12 r120, latcab 2x12-15 r60, incpush 2x8-20 r75, pushdown 2x10-12 r75, capt 2x8-15 r60",
+    "csrow 3x8-10 r120, npulldown 3x8-12 r120, facepull 2x12-15 r60, dbcurl 2x10-12 r75, preacher 2x12-15 r60",
+    "dbrdl 2x8-10 r150, thrust 2x8-12 r120, stepup 2x10-12 r90, lycurl 2x10-12 r75, secalf 2x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "dbbench 1x6-8 r150, mpress 1x8-10 r120, squeeze 1x12-15 r75, latdb 1x12-15 r60, pushdown 1x10-12 r75, ccrunch 1x12-15 r60",
+    "pulldown 2x6-10 r120, cabrow 1x8-10 r120, sapd 1x12-15 r75, revpec 1x12-15 r60, ezcurl 1x8-12 r75, hammer 1x10-12 r60",
+    "legpress 2x6-8 r180, stepup 2x10-12 r120, wallsit 1x20-45 r75, securl 1x10-12 r75, stcalf 1x8-12 r60",
+    "landmine 2x6-10 r120, mpress 1x8-12 r120, latcab 1x12-15 r60, incpush 1x8-20 r75, pushdown 1x10-12 r75, capt 1x8-15 r60",
+    "csrow 2x8-10 r120, npulldown 2x8-12 r120, facepull 1x12-15 r60, dbcurl 1x10-12 r75, preacher 1x12-15 r60",
+    "dbrdl 1x8-10 r150, thrust 1x8-12 r120, stepup 1x10-12 r90, lycurl 1x10-12 r75, secalf 1x12-15 r60, pallof 1x10-12 r45"
+   ]
+  ]
+ },
+ {
+  "a": {
+   "exp": "3",
+   "gap": "n",
+   "lifts": [
+    "sq"
+   ],
+   "push": "2",
+   "pull": "1",
+   "inj": [
+    "b"
+   ],
+   "flag": [],
+   "miss": [
+    "bar",
+    "cab"
+   ],
+   "time": "90",
+   "sleep": "0"
+  },
+  "plans": [
+   [
+    "dbbench 3x6-8 r150, incsmith 2x8-10 r120, pecdeck 2x12-15 r75, latdb 2x12-15 r60, skull 2x10-12 r75, rcrunch 2x12-15 r60",
+    "asspull 3x6-10 r120, macrow 2x8-10 r120, macpull 2x12-15 r75, revpec 2x12-15 r60, dbcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "legpress 3x6-8 r180, stepup 3x10-12 r120, legext 2x12-15 r75, securl 2x10-12 r75, stcalf 2x8-12 r60",
+    "dbohp 3x6-10 r120, mpress 2x8-12 r120, latdb 2x12-15 r60, pushup 2x8-20 r75, ohdb 2x10-12 r75, hkr 2x8-15 r60",
+    "csrow 3x8-10 r120, asspull 3x8-12 r120, rearraise 2x12-15 r60, incurl 2x10-12 r75, preacher 2x12-15 r60",
+    "longbridge 3x8-10 r150, macthrust 2x8-12 r120, lunge 2x10-12 r90, lycurl 2x10-12 r75, secalf 2x12-15 r60, deadbug 2x10-12 r45"
+   ],
+   [
+    "dbbench 3x6-8 r150, incsmith 3x8-10 r120, pecdeck 2x12-15 r75, latdb 2x12-15 r60, skull 2x10-12 r75, rcrunch 2x12-15 r60",
+    "asspull 3x6-10 r120, macrow 3x8-10 r120, macpull 2x12-15 r75, revpec 2x12-15 r60, dbcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "legpress 3x6-8 r180, stepup 3x10-12 r120, legext 2x12-15 r75, securl 2x10-12 r75, stcalf 3x8-12 r60",
+    "dbohp 3x6-10 r120, mpress 3x8-12 r120, latdb 2x12-15 r60, pushup 2x8-20 r75, ohdb 2x10-12 r75, hkr 3x8-15 r60",
+    "csrow 3x8-10 r120, asspull 3x8-12 r120, rearraise 2x12-15 r60, incurl 2x10-12 r75, preacher 2x12-15 r60",
+    "longbridge 3x8-10 r150, macthrust 3x8-12 r120, lunge 2x10-12 r90, lycurl 2x10-12 r75, secalf 3x12-15 r60, deadbug 2x10-12 r45"
+   ],
+   [
+    "dbbench 2x6-8 r150, incsmith 2x8-10 r120, pecdeck 1x12-15 r75, latdb 1x12-15 r60, skull 1x10-12 r75, rcrunch 1x12-15 r60",
+    "asspull 2x6-10 r120, macrow 2x8-10 r120, macpull 1x12-15 r75, revpec 1x12-15 r60, dbcurl 1x8-12 r75, hammer 1x10-12 r60",
+    "legpress 2x6-8 r180, stepup 2x10-12 r120, legext 1x12-15 r75, securl 1x10-12 r75, stcalf 2x8-12 r60",
+    "dbohp 2x6-10 r120, mpress 2x8-12 r120, latdb 1x12-15 r60, pushup 1x8-20 r75, ohdb 1x10-12 r75, hkr 2x8-15 r60",
+    "csrow 2x8-10 r120, asspull 2x8-12 r120, rearraise 1x12-15 r60, incurl 1x10-12 r75, preacher 1x12-15 r60",
+    "longbridge 2x8-10 r150, macthrust 2x8-12 r120, lunge 1x10-12 r90, lycurl 1x10-12 r75, secalf 2x12-15 r60, deadbug 1x10-12 r45"
+   ]
+  ]
+ },
+ {
+  "a": {
+   "exp": "3",
+   "gap": "y",
+   "lifts": [
+    "sq",
+    "bp",
+    "rd",
+    "ro",
+    "oh"
+   ],
+   "push": "2",
+   "pull": "2",
+   "inj": [],
+   "flag": [],
+   "miss": [
+    "mac"
+   ],
+   "time": "90",
+   "sleep": "0"
+  },
+  "plans": [
+   [
+    "bench 4x6-8 r150, incdb 4x8-10 r120, cfly 2x12-15 r75, latdb 2x12-15 r60, pushdown 2x10-12 r75, ccrunch 2x12-15 r60",
+    "pullup 3x6-10 r120, cabrow 4x8-10 r120, sapd 2x12-15 r75, rearraise 2x12-15 r60, ezcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "squat 4x6-8 r180, legpress 4x10-12 r120, cyclist 4x12-15 r75, slider 2x10-12 r75, lpcalf 3x8-12 r60",
+    "dbohp 4x6-10 r120, dbbench 4x8-12 r120, latcab 2x12-15 r60, pushup 2x8-20 r75, ohcab 2x10-12 r75, hkr 3x8-15 r60",
+    "csrow 4x8-10 r120, npulldown 4x8-12 r120, facepull 2x12-15 r60, incurl 2x10-12 r75, conc 2x12-15 r60",
+    "rdl 4x8-10 r150, thrust 4x8-12 r120, lunge 3x10-12 r90, ballcurl 2x10-12 r75, dbseat 3x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "bench 4x6-8 r150, incdb 4x8-10 r120, cfly 2x12-15 r75, latdb 2x12-15 r60, pushdown 2x10-12 r75, ccrunch 2x12-15 r60",
+    "pullup 3x6-10 r120, cabrow 4x8-10 r120, sapd 2x12-15 r75, rearraise 2x12-15 r60, ezcurl 2x8-12 r75, hammer 2x10-12 r60",
+    "squat 4x6-8 r180, legpress 4x10-12 r120, cyclist 4x12-15 r75, slider 2x10-12 r75, lpcalf 3x8-12 r60",
+    "dbohp 4x6-10 r120, dbbench 4x8-12 r120, latcab 2x12-15 r60, pushup 2x8-20 r75, ohcab 2x10-12 r75, hkr 3x8-15 r60",
+    "csrow 4x8-10 r120, npulldown 4x8-12 r120, facepull 2x12-15 r60, incurl 2x10-12 r75, conc 2x12-15 r60",
+    "rdl 4x8-10 r150, thrust 4x8-12 r120, lunge 3x10-12 r90, ballcurl 2x10-12 r75, dbseat 3x12-15 r60, pallof 2x10-12 r45"
+   ],
+   [
+    "bench 2x6-8 r150, incdb 2x8-10 r120, cfly 1x12-15 r75, latdb 1x12-15 r60, pushdown 1x10-12 r75, ccrunch 1x12-15 r60",
+    "pullup 2x6-10 r120, cabrow 2x8-10 r120, sapd 1x12-15 r75, rearraise 1x12-15 r60, ezcurl 1x8-12 r75, hammer 1x10-12 r60",
+    "squat 2x6-8 r180, legpress 2x10-12 r120, cyclist 2x12-15 r75, slider 1x10-12 r75, lpcalf 2x8-12 r60",
+    "dbohp 2x6-10 r120, dbbench 2x8-12 r120, latcab 1x12-15 r60, pushup 1x8-20 r75, ohcab 1x10-12 r75, hkr 2x8-15 r60",
+    "csrow 2x8-10 r120, npulldown 2x8-12 r120, facepull 1x12-15 r60, incurl 1x10-12 r75, conc 1x12-15 r60",
+    "rdl 2x8-10 r150, thrust 2x8-12 r120, lunge 2x10-12 r90, ballcurl 1x10-12 r75, dbseat 2x12-15 r60, pallof 1x10-12 r45"
+   ]
+  ]
+ }
+]
