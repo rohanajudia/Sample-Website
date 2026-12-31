@@ -1,7 +1,7 @@
 // Offline cache: answers from the saved copy at once, then refreshes it in the background.
 // Change VERSION with every release: the page then offers the update straight away.
 // The name includes the folder, because other sites on the same address share cache storage.
-const VERSION = '3';
+const VERSION = '4';
 const CACHE = 'gym-coach ' + self.registration.scope;
 const FILES = [
   "fonts/barlow-condensed-800-italic.woff2",
