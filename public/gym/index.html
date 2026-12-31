@@ -11,8 +11,14 @@
     <link rel="apple-touch-icon" href="./icons/apple-180.png">
     <meta name="apple-mobile-web-app-title" content="Gym coach">
     <meta name="theme-color" content="#0a0a0c">
-    <script type="module" crossorigin src="./assets/index-DxKpjRCq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-FRu6D4pd.css">
+    <!-- Later layers win: the app's plain-element defaults give way to Astryx, and the theme goes over both. -->
+    <style>@layer reset,gym,astryx-base,astryx-theme;</style>
+    <script type="module" crossorigin src="./assets/main-DAKRkXEX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/draw-Cc4NhEhQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/library-DF-BhBs5.js">
+    <link rel="stylesheet" crossorigin href="./assets/library-CZUtCvYr.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-Btj5VGPj.css">
   </head>
   <body>
     <div id="root"></div>

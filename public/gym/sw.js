@@ -1,10 +1,20 @@
 // Keeps the app working without signal. The build fills in VERSION and FILES.
 // Each version has its own cache, so a page never mixes files from two versions.
-const VERSION = '13849d371ce4';
+const VERSION = '2043b09c05f5';
 const FILES = [
   "./",
-  "assets/index-DxKpjRCq.js",
-  "assets/index-FRu6D4pd.css",
+  "assets/main-DAKRkXEX.js",
+  "assets/BottomSheet-BAeyKHPF.js",
+  "assets/ProgressBarMarkTooltip-DibpvQG9.js",
+  "assets/Tooltip-Y00U3r1I.js",
+  "assets/barbell-DT_QjwBi.js",
+  "assets/cutText-dSzEqoNv.js",
+  "assets/draw-Cc4NhEhQ.js",
+  "assets/library-DF-BhBs5.js",
+  "assets/rolldown-runtime-BLXQ4ufn.js",
+  "assets/useTooltip-ByPZYmye.js",
+  "assets/library-CZUtCvYr.css",
+  "assets/main-Btj5VGPj.css",
   "manifest.webmanifest",
   "icons/apple-180.png",
   "icons/icon-192.png",
@@ -22,8 +32,13 @@ const FILES = [
 const PREFIX = 'gym-coach ' + self.registration.scope;
 const CACHE = PREFIX + ' ' + VERSION;
 
+// The name of a file in assets/ changes with its content, and fonts never change, so any copy already on the phone is right.
+const keep = async (cache, file) => {
+  const lasting = /^(assets|fonts)\//.test(file), old = lasting && (await caches.match(file));
+  return old ? cache.put(file, old) : cache.add(new Request(file, { cache: lasting ? 'default' : 'reload' }));
+};
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => keep(c, f)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((names) => Promise.all(names.filter((n) => n.startsWith(PREFIX) && n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim()));
@@ -36,4 +51,13 @@ self.addEventListener('fetch', (e) => {
   if (path.startsWith('about/') || path === 'about') return;
   const key = request.mode === 'navigate' ? './' : request;
   e.respondWith(caches.open(CACHE).then((c) => c.match(key, { ignoreSearch: true })).then((hit) => hit || fetch(request)));
+});
+// Tapping a notification opens the app, or brings it forward if it is already open.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const screen = e.notification.tag === 'rest' ? '#workout' : '#train';
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((open) => {
+    const app = open.find((c) => c.url.startsWith(self.registration.scope) && !c.url.startsWith(`${self.registration.scope}about`));
+    return app ? app.focus() : self.clients.openWindow(self.registration.scope + screen);
+  }));
 });
