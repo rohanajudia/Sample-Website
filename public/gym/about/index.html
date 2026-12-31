@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Six-day gym coach</title>
-<meta name="claude:search" content="A landing page for a six-day gym workout app. A dark gym lit by the colour of the training day, with a giant weight plate, real app screens and glass panels in front. Tap a plate on the weekly barbell to change the day and the light. Includes a plate calculator, the eight-week plan and install steps. Also: product page, marketing site.">
-<meta name="description" content="A six-day push, pull, legs plan that fits your level and your gym, then coaches you through every set. Free, and works offline.">
+<title>Gym coach</title>
+<meta name="claude:search" content="A landing page for a gym workout app that plans around your training days. A dark gym lit by the colour of the training day, with a giant weight plate, real app screens and glass panels in front. Tap a plate on the weekly barbell to change the day and the light. Includes a training-day picker, a plate calculator, the eight-week plan and install steps. Also: product page, marketing site.">
+<meta name="description" content="A lifting plan built around the days you have, your level and your gym, with coaching through every set. Free, and works offline.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="../icons/icon-192.png">
@@ -25,7 +25,7 @@
 /* glass: tint, lit top edge, blur, shadow */
 --glass:linear-gradient(160deg,#ffffff24,#ffffff0a 45%,#ffffff12),#0c0c0f85;--glass-solid:#1d1d21;--hair:#ffffff2e;--gloss:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #ffffff0f,0 24px 64px -24px #000c;
 --fade:linear-gradient(#0000,#000 24%,#000 76%,#0000);--ease:cubic-bezier(.2,.8,.2,1)}
-.push{--d:var(--red);--deepd:var(--red-deep);--on:var(--ink)}.pull{--d:var(--blue);--deepd:var(--blue-deep);--on:var(--ink)}.legs{--d:var(--yel);--deepd:var(--yel-deep);--on:var(--coal)}
+.push{--d:var(--red);--deepd:var(--red-deep);--on:var(--ink)}.pull{--d:var(--blue);--deepd:var(--blue-deep);--on:var(--ink)}.legs{--d:var(--yel);--deepd:var(--yel-deep);--on:var(--coal)}.full{--d:var(--green)}
 @media(max-width:820px){:root{--s8:48px;--s12:72px;--s16:96px;--t6:40px/40px;--t7:56px/56px;--t8:72px/64px}}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:var(--s8);overflow-x:clip}
@@ -71,6 +71,13 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit
 #bar [aria-pressed=true] i{transform:translate(-50%,-50%) scale(1.16,1.24)}
 #bar div i{width:16px;height:40px;background:var(--steel);box-shadow:var(--edge)}
 #bar span{padding:0 8px;border-radius:8px}#bar button:hover span{text-decoration:underline;text-underline-offset:4px}#bar [aria-pressed=true] span{background:var(--ink);color:var(--coal)}
+#day small{display:block;font:400 var(--t1) var(--body);color:var(--soft);margin-top:var(--s1)}
+/* choose your days */
+.pickdays{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s8);align-items:center}.pickdays .phone{width:min(100%,320px)}
+.week{margin-top:var(--s5);padding:var(--s4)}#picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1)}
+#picks button{height:64px;padding:0;border-radius:16px;border:1px solid var(--hair);background:#ffffff14;color:var(--soft);font:600 var(--t2) var(--body)}#picks [aria-pressed=true]{background:var(--ink);color:var(--coal)}
+#split{margin-top:var(--s3);font-weight:600}#result{min-height:300px}#result li{display:flex;align-items:center;gap:var(--s2);padding:12px 0}#result li::before{content:none}#result span{flex:0 0 112px;color:var(--soft)}#result b{font:italic 800 var(--t4) var(--head)}
+#result i{width:16px;height:24px;border-radius:4px;background:var(--d);box-shadow:var(--rim)}
 /* the workout: the middle screen leads */
 .trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:var(--s6);margin-top:var(--s8);align-items:end}
 .trio .phone{width:min(100%,280px)}.trio .lead .phone{width:min(100%,344px)}
@@ -112,7 +119,7 @@ details p{color:var(--soft);padding-bottom:var(--s3)}
 #end{text-align:center;padding-block:var(--s16)}#end h2{font:italic 800 var(--t8) var(--head);margin-bottom:var(--s5)}
 footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4);align-items:center;font:400 var(--t1) var(--body)}
 @media(max-width:820px){
- #nav nav{display:none}.hero,#dock,.faq,.inst{grid-template-columns:minmax(0,1fr)}
+ #nav nav{display:none}.hero,#dock,.faq,.inst,.pickdays{grid-template-columns:minmax(0,1fr)}
  .hero{display:block;padding-bottom:var(--s3)}.copy{padding-block:var(--s4) var(--s3)}.cta{margin-top:var(--s3)}
  .hero .phone{position:relative;right:auto;top:auto;width:256px;margin-bottom:-280px}
  #dock{position:relative;bottom:auto;gap:var(--s2);padding:var(--s2)}#day{min-height:88px}
@@ -120,7 +127,7 @@ footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:fl
  #top .lamp{--x:50%;--y:66%}
  .trio{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:var(--s4) calc(-1*max(5vw,20px)) 0;padding:0 max(5vw,20px) var(--s3);gap:var(--s2)}
  .trio>div{flex:0 0 min(76vw,296px);scroll-snap-align:center}.trio .phone,.trio .lead .phone{width:min(100%,280px)}
- .stage,.weeks,.inst .glass{padding:var(--s3)}.set{width:100%;justify-content:space-between;gap:var(--s1)}.set button{width:56px;height:56px}.n{font-size:80px;line-height:72px;min-width:0}#rod{height:208px}
+ .stage,.weeks,.week,.inst .glass{padding:var(--s3)}#picks{gap:4px}#picks button{height:56px;border-radius:12px;font-size:14px}.set{width:100%;justify-content:space-between;gap:var(--s1)}.set button{width:56px;height:56px}.n{font-size:80px;line-height:72px;min-width:0}#rod{height:208px}
  .weeks{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.weeks::before{display:none}
  .weeks>div{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 var(--s2)}.weeks>div>div{grid-row:span 2;height:88px;gap:4px;justify-content:center}
  .weeks>div>div::before{content:"";position:absolute;left:0;right:0;height:8px;border-radius:4px;background:var(--steel)}
@@ -130,7 +137,7 @@ footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:fl
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<main><header id="nav" class="band glass"><div class="in"><a class="brand" href="#top">Six-day gym coach</a><nav aria-label="Page"><a href="#how">The workout</a><a href="#plates">Plate loader</a><a href="#block">The plan</a><a href="#install">Install</a></nav></div></header>
+<main><header id="nav" class="band glass"><div class="in"><a class="brand" href="#top">Gym coach</a><nav aria-label="Page"><a href="#days">Your days</a><a href="#how">The workout</a><a href="#plates">Plate loader</a><a href="#block">The plan</a><a href="#install">Install</a></nav></div></header>
 <section id="top" class="band push">
 <div class="lamp lr" style="--c:var(--red)"></div><div class="lamp lb" style="--c:var(--blue)"></div><div class="lamp ly" style="--c:var(--yel)"></div>
 <div id="beam"></div>
@@ -142,10 +149,16 @@ footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:fl
 <circle class="p" cx="500" cy="500" r="496"/><circle cx="500" cy="500" r="496" fill="url(#sun)"/>
 <circle cx="500" cy="500" r="438" fill="none" stroke="url(#lip)" stroke-width="16"/><circle cx="500" cy="500" r="258" fill="none" stroke="url(#lip)" stroke-width="12"/>
 <g transform="rotate(-78 500 500)"><text text-anchor="middle"><textPath href="#up" startOffset="50%" id="word">PUSH</textPath></text><text text-anchor="middle"><textPath href="#dn" startOffset="50%">25 KG</textPath></text></g>
-<circle cx="500" cy="500" r="150" fill="url(#hub)"/><circle cx="500" cy="500" r="104" fill="none" stroke="#0004" stroke-width="6"/><circle cx="500" cy="500" r="58" fill="#0a0a0c"/></svg><div class="copy"><h1>Six days on. Sunday off.</h1><p class="lede">A lifting plan that fits your level, your joints and your gym</p>
+<circle cx="500" cy="500" r="150" fill="url(#hub)"/><circle cx="500" cy="500" r="104" fill="none" stroke="#0004" stroke-width="6"/><circle cx="500" cy="500" r="58" fill="#0a0a0c"/></svg><div class="copy"><h1>Your days. Your plan.</h1><p class="lede">A lifting plan built around the days you have, your level and your gym</p>
 <div class="cta"><a class="big" href="../">Build my plan</a><span>Free, no account</span></div></div>
 <div class="phone"><img id="shot" src="img/0.webp" width="640" height="1385" alt="The app on Monday: Push A, 73 minutes, 19 sets"></div>
-<div id="dock" class="glass"><div id="bar" role="group" aria-label="Choose a training day"></div><div id="day" aria-live="polite"><strong>Monday: chest focus</strong><p>Chest follows a full rest day, so the heaviest press gets your freshest effort.</p></div></div>
+<div id="dock" class="glass"><div id="bar" role="group" aria-label="Days of an example six-day week"></div><div id="day" aria-live="polite"><strong>Monday: chest focus</strong><p>Chest follows a full rest day, so the heaviest press gets your freshest effort.</p><small>Example: a six-day week</small></div></div>
+</div></section>
+
+<section id="days" class="band sec"><div class="lamp" style="--c:var(--green);--x:30%;--y:44%"></div><div class="in pickdays">
+<div><h2>Two days or six, it fits</h2><p class="lede">Tap the days you can train and watch the week rearrange itself</p>
+<div class="glass week"><div id="picks" role="group" aria-label="Training days"></div><p id="split" aria-live="polite"></p><ol id="result"></ol></div></div>
+<div><div class="phone"><img src="img/edit.webp" width="640" height="1385" loading="lazy" alt="Editing a workout: exercises with sets, reps, rest and buttons to reorder them"></div><div class="cap glass"><h3>Make it yours</h3><p>Edit any workout, build one from scratch, or add an exercise of your own.</p></div></div>
 </div></section>
 
 <section id="how" class="band sec"><div class="lamp" style="--c:var(--red);--x:50%;--y:64%"></div><div class="in">
@@ -173,8 +186,8 @@ footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:fl
 <div><div style="--h:64px" aria-hidden="true"><i></i></div><h3>Week 8</h3><p>Half the sets, lighter</p></div>
 </div>
 <div class="rules">
-<div><div class="fig">2×</div><p>Every main muscle trained twice a week, about 72 hours apart</p></div>
-<div><div class="fig">60 to 78</div><p>Minutes a session in a normal week, warm-up included</p></div>
+<div><div class="fig">2×</div><p>Main muscles trained twice a week on most schedules, with at least 48 hours between</p></div>
+<div><div class="fig">30 to 90</div><p>Minutes a session, and you choose. The warm-up is included.</p></div>
 <div><div class="fig">80</div><p>Exercises with form cues, so you can swap any that hurt</p></div>
 </div></div></section>
 
@@ -187,12 +200,13 @@ footer{padding-block:var(--s3) var(--s5);color:var(--soft)}footer .in{display:fl
 <section class="band sec"><div class="lamp" style="--c:var(--blue);--x:20%;--y:0%"></div><div class="in faq"><h2>Before you start</h2><div class="glass">
 <details><summary>Is it for beginners?</summary><p>Yes. The questions place you as a beginner or intermediate lifter, and beginners start with fewer sets.</p></details>
 <details><summary>What if I have a sore knee, shoulder or back?</summary><p>Tell it during setup and it swaps out exercises that load that joint. It isn’t medical advice: if you have an injury or a health condition, check with a doctor or physio first.</p></details>
+<details><summary>Can I use my own routine?</summary><p>Yes. Build your workouts and put them on any day. The app still remembers each lift and suggests your next weight.</p></details>
 <details><summary>Do I need a full gym?</summary><p>The plan is written for one, but you can mark what’s missing and it picks alternatives.</p></details>
-<details><summary>Where are my workouts saved?</summary><p>In the browser on your phone. That keeps them private, but they don’t move to a new phone, and clearing your browser data deletes them.</p></details>
+<details><summary>Where are my workouts saved?</summary><p>In the browser on your phone. That keeps them private, but clearing your browser data deletes them. Save a backup file now and then, and use it to move to a new phone.</p></details>
 </div></div></section>
 
-<section id="end" class="band"><div class="lamp" style="--c:var(--red);--x:50%;--y:100%"></div><div class="in"><h2>Monday is<br>chest day</h2><a class="big" href="../">Build my plan</a></div></section></main>
-<footer class="band"><div class="in"><span>Six-day gym coach. App screens show sample data.</span><a href="#top">Back to top</a></div></footer>
+<section id="end" class="band"><div class="lamp" style="--c:var(--red);--x:50%;--y:100%"></div><div class="in"><h2>Pick your<br>first day</h2><a class="big" href="../">Build my plan</a></div></section></main>
+<footer class="band"><div class="in"><span>Gym coach. App screens show sample data.</span><a href="#top">Back to top</a></div></footer>
 <script>{
 const $=s=>document.querySelector(s),D=[
 ['Mon','push','Push','Monday: chest focus','Chest follows a full rest day, so the heaviest press gets your freshest effort.','Push A, 73 minutes, 19 sets'],
@@ -208,6 +222,13 @@ $('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b
  $('#day strong').textContent=d[3];$('#day p').textContent=d[4];$('#shot').src=`img/${i}.webp`;$('#shot').alt='The app on '+d[3].split(':')[0]+': '+d[5];};
 addEventListener('load',()=>D.forEach((d,i)=>{if(i)new Image().src=`img/${i}.webp`}));
 const K=[[25,'var(--red)',210,34],[20,'var(--blue)',210,29],[15,'var(--yel)',186,25],[10,'var(--green)',158,21],[5,'var(--ink)',118,18],[2.5,'var(--red)',94,14],[1.25,'var(--chrome)',76,12]];
+/* the same choices the app makes: back-to-back days never repeat a muscle */
+const N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],F=['full','Full body'],U=['push','Upper body'],L=['legs','Lower body'],P=['push','Push'],B=['pull','Pull'],G=['legs','Legs'];
+let on=[0,2,4];const week=()=>{const near=on.some(d=>on.includes((d+1)%7)),n=on.length,w=n<4&&!near?Array(n).fill(F):n==2?[U,L]:n==3?[P,B,G]:n==4?[U,L,U,L]:n==5?[U,L,P,B,G]:[P,B,G,P,B,G];
+ for(const b of $('#picks').children)b.setAttribute('aria-pressed',on.includes(+b.dataset.d));
+ $('#split').textContent=`${n} training days, ${7-n} to recover`;$('#result').innerHTML=on.map((d,i)=>`<li class="${w[i][0]}"><i></i><span>${N[d]}</span><b>${w[i][1]}</b></li>`).join('')};
+$('#picks').innerHTML=N.map((d,i)=>`<button data-d="${i}">${d.slice(0,3)}</button>`).join('');
+$('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d,x=on.includes(d)?on.filter(z=>z!=d):[...on,d].sort();if(x.length<2)$('#split').textContent='Keep at least two training days';else if(x.length>6)$('#split').textContent='Keep one day free for rest';else{on=x;week()}};week();
 let was=[];const paint=v=>{v=Math.min(200,Math.max(20,v));$('#w').value=v;$('#less').disabled=v<=20;$('#more').disabled=v>=200;$('#kg').textContent=v;let q=(v-20)/2;const o=[];for(const p of K)while(q>=p[0]){o.push(p);q-=p[0]}
  const s=innerWidth<370?.62:innerWidth<820?.8:1;for(const[c,f]of[['.l','-40px'],['.r','40px']])$('.side'+c).innerHTML='<u></u>'+o.map((p,i)=>`<i class="${was[i]===p[0]?'':'new'}" style="--f:${f};background:${p[1]};height:${p[2]*s}px;width:${p[3]*s}px"></i>`).join('');
  was=o.map(p=>p[0]);$('#each').textContent=o.length?`Each side: ${was.join(' + ')} kg, on a 20 kg bar`:'Just the bar, 20 kg'};
