@@ -27,6 +27,8 @@ jobs:
         env:
           SITE_URL: https://rohanajudia.github.io
           BASE_PATH: /Sample-Website
+      # The exercise pictures of the gym app. Without them the app still works, so a failed download never holds up the site.
+      - run: node tools/gym-pictures/get.mjs dist/gym/pictures --optional
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

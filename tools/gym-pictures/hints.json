@@ -1,0 +1,21 @@
+{
+  "turned": ["dbbench", "incsmith", "pushup", "pullover", "legpress", "cgbench"],
+  "cut": {
+    "banded-standing-hip-adduction-start": {"clear": [[8, 60], [8, 250], [8, 330], [8, 420]]},
+    "bird-dog-peak": {"keep": [[466, 232], [377, 337], [460, 240]]},
+    "bulgarian-split-squat-start": {"clear": [[130, 455], [250, 470]]},
+    "cable-curl-peak": {"solid": [[349, 0, 380, 440], [436, 0, 462, 440]]},
+    "cable-hammer-curl-peak": {"clear": [[60, 480], [200, 490], [420, 480]]},
+    "chin-ups-start": {"empty": [[0, 468, 512, 512]]},
+    "dumbbell-floor-press-start": {"keep": [[60, 378], [92, 376], [75, 338], [115, 335], [115, 345]], "clear": [[55, 352, 40], [60, 386, 40], [135, 372, 40], [250, 372, 40], [330, 378, 40]]},
+    "dumbbell-front-raise-peak": {"keep": [[285, 465]]},
+    "hack-squat-start": {"clear": [[100, 440], [170, 420], [130, 410]]},
+    "hanging-knee-raise-start": {"empty": [[440, 440, 512, 512]]},
+    "leg-curl-start": {"keep": [[214, 106], [285, 102], [250, 101]]},
+    "leg-extension-start": {"keep": [[175, 404], [163, 412], [190, 431], [215, 430]]},
+    "leg-press-peak": {"clear": [[60, 388, 34], [75, 420, 30], [140, 470, 34], [170, 435, 34], [130, 390, 20]]},
+    "machine-shoulder-press-peak": {"clear": [[444, 462, 40], [366, 441, 40], [440, 475, 40]]},
+    "pec-deck-peak": {"keep": [[112, 75], [118, 68]]},
+    "seated-leg-curl-start": {"keep": [[40, 290], [84, 300], [62, 320], [100, 330]]}
+  }
+}

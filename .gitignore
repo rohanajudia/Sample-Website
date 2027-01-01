@@ -6,3 +6,5 @@ dist/
 !.env.example
 .DS_Store
 *.log
+# Fetched while publishing, see public/gym/README.md
+public/gym/pictures/
