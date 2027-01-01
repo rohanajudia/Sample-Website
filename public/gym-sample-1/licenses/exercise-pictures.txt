@@ -1,0 +1,30 @@
+THE EXERCISE PICTURES
+
+This note is about the drawings of people training in the app (the folder "pictures"). It does not
+cover the rest of the app.
+
+Source and credit
+
+  Exercise data by RepDB (repdb.co)
+  https://repdb.co
+
+  They come from the free tier at https://github.com/sergei-argutin/exercise-dataset
+  RepDB creates them in its own process, directed and reviewed by people, with AI tools as one of
+  the steps.
+
+What was changed
+
+  The background was removed, the clothes and the equipment got the app's colours, and the
+  drawings were cropped and made smaller.
+
+Terms
+
+  (c) Sergei Argutin (RepDB). All rights reserved. The app shows the drawings under the RepDB Free
+  Tier License:
+  https://github.com/sergei-argutin/exercise-dataset/blob/main/LICENSE-DATA.md
+
+  They are for use inside the app. Do not copy them out of it, pass them on as a collection or use
+  them as material for image generators. They are fetched while the app is built, and are not part
+  of its source code.
+
+The drawings explain training. They are not medical advice.

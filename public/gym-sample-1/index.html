@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gym coach</title>
+    <meta name="description" content="A gym plan built around your days, with guided workouts, a rest timer and a lifting log. Works offline.">
+    <meta name="robots" content="noindex">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/apple-180.png">
+    <meta name="apple-mobile-web-app-title" content="Gym coach">
+    <meta name="theme-color" content="#f4f5f8">
+    <!-- Before anything is drawn, so a dark app never flashes white. src/look.ts keeps it up to date. -->
+    <script>try{var l=localStorage.getItem('sixday-coach-1-look');if(l==='dark'||l==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+    <!-- Later layers win: the app's plain-element defaults give way to Astryx, and the theme goes over both. -->
+    <style>@layer reset,gym,astryx-base,astryx-theme;</style>
+    <script type="module" crossorigin src="./assets/main-u_34466v.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/workouts-D0dkvRXQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/library-BF63emMG.js">
+    <link rel="modulepreload" crossorigin href="./assets/saved-HrPRLBTj.js">
+    <link rel="stylesheet" crossorigin href="./assets/library-rxmVHjBS.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-D3W1bORk.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Gym coach needs JavaScript to run.</noscript>
+  </body>
+</html>

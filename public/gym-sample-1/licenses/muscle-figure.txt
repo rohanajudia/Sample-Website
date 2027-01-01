@@ -1,0 +1,41 @@
+THE MUSCLE FIGURE
+
+This note is about the anatomical figure in the app: the 3D model (muscles.glb), its
+pictures (plain.webp, lit.webp, aside.webp, thumb.webp, and body.webp on the landing page) and the
+outlines of its muscles (outlines.json). It does not cover the rest of the app.
+
+Source and credit
+
+  BodyParts3D, (c) The Database Center for Life Science
+  licensed under CC Attribution 4.0 International
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+  Data: https://doi.org/10.18908/lsdba.nbdc00837-000
+  Paper: Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K.
+  BodyParts3D: 3D structure database for anatomical concepts.
+  Nucleic Acids Research 37, D782-D785 (2009). https://doi.org/10.1093/nar/gkn613
+
+  The meshes were taken from release 3.0 as kept at
+  https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
+  The older notice in that copy names CC Attribution-Share Alike 2.1 Japan.
+
+What was changed
+
+  The separate muscles were joined into 24 training groups. Tissue that covers the abs
+  and the lower back was cut away. The right half is used for both sides. The muscles
+  were smoothed and made a little larger, to show a trained build. The head, hands and
+  feet were simplified, and a plain body was added under the muscles. The meshes were
+  reduced to about 91,000 triangles, with shading and the direction of the muscle fibres
+  stored in them.
+
+Licence of this version
+
+  The files named above are offered under
+  CC Attribution-ShareAlike 4.0 International
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  You may use, change and share them, also commercially, if you keep this credit, say
+  what you changed, and share your version under the same licence. They come as they are,
+  without any warranty.
+
+The figure explains training. It is not medical advice.

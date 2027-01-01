@@ -29,6 +29,7 @@ jobs:
           BASE_PATH: /Sample-Website
       # The exercise pictures of the gym app. Without them the app still works, so a failed download never holds up the site.
       - run: node tools/gym-pictures/get.mjs dist/gym/pictures --optional
+      - run: if [ -d dist/gym/pictures ]; then cp -r dist/gym/pictures dist/gym-sample-1/pictures; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

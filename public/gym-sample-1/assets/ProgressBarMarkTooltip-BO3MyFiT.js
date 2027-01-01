@@ -1,0 +1,1 @@
+import{Tooltip as e}from"./Tooltip-CLA1-tO4.js";import{xn as t}from"./library-BF63emMG.js";var n=t();function r({content:t,children:r}){return n.jsx(e,{content:t,placement:`above`,focusTrigger:`always`,children:r})}export{r as default};
